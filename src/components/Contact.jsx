@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useFadeIn } from '../hooks/useFadeIn'
 import { useResponsive } from '../hooks/useResponsive'
+import { validateContactForm } from '../utils/contactForm.js'
 
 export default function Contact() {
   const ref1 = useFadeIn(0), ref2 = useFadeIn(100), ref3 = useFadeIn(150), ref4 = useFadeIn(200)
@@ -13,6 +14,9 @@ export default function Contact() {
   const [sent, setSent]       = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const successTimerRef = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(successTimerRef.current), [])
 
   const handleChange = e => {
     const { name, value } = e.target
@@ -21,28 +25,10 @@ export default function Contact() {
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }))
   }
 
-  const validate = () => {
-    const newErrors = {}
-    if (!form.name.trim())
-      newErrors.name = 'Name is required.'
-    if (!form.email.trim())
-      newErrors.email = 'Email is required.'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      newErrors.email = 'Enter a valid email address.'
-    if (!form.phone.trim())
-      newErrors.phone = 'Phone number is required.'
-    else if (!/^\+?[\d\s\-().]{7,20}$/.test(form.phone))
-      newErrors.phone = 'Enter a valid phone number.'
-    if (!form.message.trim())
-      newErrors.message = 'Message is required.'
-    else if (form.message.trim().length < 10)
-      newErrors.message = 'Message must be at least 10 characters.'
-    return newErrors
-  }
-
-  const handleSubmit = async () => {
+  const handleSubmit = async (event) => {
+    event.preventDefault()
     setSubmitError('')
-    const validationErrors = validate()
+    const validationErrors = validateContactForm(form)
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       return
@@ -61,12 +47,17 @@ export default function Contact() {
           _template: 'table',
         }),
       })
+      if (!res.ok) {
+        setSubmitError('Something went wrong. Please try again.')
+        return
+      }
       const data = await res.json()
       if (data.success === 'true' || data.success === true) {
         setSent(true)
         setForm({ name:'', email:'', phone:'', message:'' })
         setErrors({})
-        setTimeout(() => setSent(false), 4000)
+        window.clearTimeout(successTimerRef.current)
+        successTimerRef.current = window.setTimeout(() => setSent(false), 4000)
       } else {
         setSubmitError('Something went wrong. Please try again.')
       }
@@ -155,59 +146,71 @@ export default function Contact() {
         </div>
 
         {/* Right — form */}
-        <div ref={ref4} style={{ display:'flex', flexDirection:'column', gap:'2px' }}>
+        <form ref={ref4} noValidate onSubmit={handleSubmit} style={{ display:'flex', flexDirection:'column', gap:'2px' }}>
 
           {/* Name + Email row */}
           <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap:'2px' }}>
             <div style={fld}>
-              <label style={lbl(!!errors.name)}>Your Name *</label>
+              <label htmlFor="contact-name" style={lbl(!!errors.name)}>Your Name *</label>
               <input
+                id="contact-name"
                 name="name" value={form.name} onChange={handleChange}
                 placeholder="John Doe" style={inp(!!errors.name)}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
               />
-              {errors.name && <span style={errMsg}>{errors.name}</span>}
+              {errors.name && <span id="contact-name-error" role="alert" style={errMsg}>{errors.name}</span>}
             </div>
             <div style={fld}>
-              <label style={lbl(!!errors.email)}>Your Email *</label>
+              <label htmlFor="contact-email" style={lbl(!!errors.email)}>Your Email *</label>
               <input
+                id="contact-email"
                 name="email" type="email" value={form.email} onChange={handleChange}
                 placeholder="john@email.com" style={inp(!!errors.email)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
               />
-              {errors.email && <span style={errMsg}>{errors.email}</span>}
+              {errors.email && <span id="contact-email-error" role="alert" style={errMsg}>{errors.email}</span>}
             </div>
           </div>
 
           {/* Phone */}
           <div style={fld}>
-            <label style={lbl(!!errors.phone)}>Phone Number *</label>
+            <label htmlFor="contact-phone" style={lbl(!!errors.phone)}>Phone Number *</label>
             <input
+              id="contact-phone"
               name="phone" type="tel" value={form.phone} onChange={handleChange}
               placeholder="+1 234 567 890" style={inp(!!errors.phone)}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
             />
-            {errors.phone && <span style={errMsg}>{errors.phone}</span>}
+            {errors.phone && <span id="contact-phone-error" role="alert" style={errMsg}>{errors.phone}</span>}
           </div>
 
           {/* Message */}
           <div style={fld}>
-            <label style={lbl(!!errors.message)}>Your Message *</label>
+            <label htmlFor="contact-message" style={lbl(!!errors.message)}>Your Message *</label>
             <textarea
+              id="contact-message"
               name="message" value={form.message} onChange={handleChange}
               placeholder="Tell me about your project…"
               style={{ ...inp(!!errors.message), minHeight:'140px', resize:'none' }}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? 'contact-message-error' : undefined}
             />
-            {errors.message && <span style={errMsg}>{errors.message}</span>}
+            {errors.message && <span id="contact-message-error" role="alert" style={errMsg}>{errors.message}</span>}
           </div>
 
           {/* Network / server error */}
           {submitError && (
-            <p style={{ fontFamily:"'Syne',sans-serif", fontSize:'11px', color:'#FF5555', padding:'8px 0', textAlign:'center', letterSpacing:'.05em' }}>
+            <p role="alert" style={{ fontFamily:"'Syne',sans-serif", fontSize:'11px', color:'#FF5555', padding:'8px 0', textAlign:'center', letterSpacing:'.05em' }}>
               {submitError}
             </p>
           )}
 
           {/* Submit button */}
           <button
-            onClick={handleSubmit}
+            type="submit"
             disabled={loading || sent}
             style={{
               display: 'flex', alignItems:'center', justifyContent:'center', gap:'14px',
@@ -225,7 +228,7 @@ export default function Contact() {
             {sent ? '✓ Message Sent!' : loading ? 'Sending…' : 'Send Message →'}
           </button>
 
-        </div>
+        </form>
       </div>
     </section>
   )

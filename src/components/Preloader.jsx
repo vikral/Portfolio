@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 const EXIT_DURATION = 950
-const MIN_DISPLAY_TIME = 1900
+const MIN_DISPLAY_TIME = 500
 
 export default function Preloader() {
   const [visible, setVisible] = useState(true)
@@ -11,7 +11,7 @@ export default function Preloader() {
   useEffect(() => {
     const startedAt = Date.now()
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const minDisplayTime = reducedMotion ? 600 : MIN_DISPLAY_TIME
+    const minDisplayTime = reducedMotion ? 200 : MIN_DISPLAY_TIME
     const exitDuration = reducedMotion ? 120 : EXIT_DURATION
     let cancelled = false
     let exitTimer
@@ -60,14 +60,14 @@ export default function Preloader() {
   }, [])
 
   useEffect(() => {
-    if (!visible) return undefined
+    if (!visible || exiting) return undefined
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = previousOverflow
     }
-  }, [visible])
+  }, [visible, exiting])
 
   if (!visible) return null
 
