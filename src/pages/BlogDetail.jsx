@@ -1,24 +1,44 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { blogs } from '../data/blogs.js'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { SITE, absoluteUrl } from '../seo/siteConfig.js'
+import { copyTextToClipboard } from '../utils/clipboard.js'
 import ScrollProgress from '../components/ScrollProgress.jsx'
 import Footer from '../components/Footer.jsx'
-import Cursor from '../components/Cursor.jsx'
 
 const CATEGORY_COLORS = {
   WordPress:'#E84B2B', Angular:'#DD0031', WooCommerce:'#7F54B3',
   PHP:'#777BB4', Laravel:'#FF2D20', CSS:'#264DE4', MySQL:'#00758F',
-  JavaScript:'#F7DF1E', DevOps:'#2496ED', 'Best Practices':'#2A7A2A', Career:'#C8A97E',
+  JavaScript:'#F7DF1E', DevOps:'#2496ED', AI:'#7C5CE7',
+  'Best Practices':'#2A7A2A', Career:'#C8A97E',
 }
+const SORTED_BLOGS = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date))
 
 /* ── Copy-code button injected into every <pre><code> block ── */
 function useCopyButtons(contentRef, blogId) {
   useEffect(() => {
     const container = contentRef.current
     if (!container) return
+
+    const copyTimers = new Set()
+    const resetButton = (btn) => {
+      delete btn.dataset.copied
+      btn.setAttribute('aria-label', 'Copy code')
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Copy</span>
+      `
+      btn.style.color = '#888'
+      btn.style.borderColor = '#2a2a2a'
+      btn.style.background = '#1a1a1a'
+    }
 
     // Remove any buttons injected by a previous render
     container.querySelectorAll('.copy-btn-wrapper').forEach(el => el.remove())
@@ -83,59 +103,35 @@ function useCopyButtons(contentRef, blogId) {
       })
 
       btn.addEventListener('click', async () => {
-        // Decode HTML entities so copied text is clean code, not &lt; etc.
-        const raw = code.innerHTML
-        const txt = raw
-          .replace(/&lt;/g, '<')
-          .replace(/&gt;/g, '>')
-          .replace(/&amp;/g, '&')
-          .replace(/&quot;/g, '"')
-          .replace(/&#039;/g, "'")
-          .replace(/<[^>]+>/g, '') // strip any remaining tags
+        const txt = code.textContent || ''
 
         try {
-          await navigator.clipboard.writeText(txt)
-        } catch {
-          // Fallback for older browsers
-          const ta = document.createElement('textarea')
-          ta.value = txt
-          ta.style.position = 'fixed'
-          ta.style.opacity = '0'
-          document.body.appendChild(ta)
-          ta.select()
-          document.execCommand('copy')
-          document.body.removeChild(ta)
-        }
-
-        // Success state
-        btn.dataset.copied = 'true'
-        btn.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span>Copied!</span>
-        `
-        btn.style.color = '#4ade80'
-        btn.style.borderColor = '#4ade80'
-        btn.style.background = '#0a1a0a'
-
-        setTimeout(() => {
-          delete btn.dataset.copied
+          await copyTextToClipboard(txt)
+          btn.dataset.copied = 'true'
+          btn.setAttribute('aria-label', 'Code copied')
           btn.innerHTML = `
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              <polyline points="20 6 9 17 4 12"/>
             </svg>
-            <span>Copy</span>
+            <span>Copied!</span>
           `
-          btn.style.color = '#888'
-          btn.style.borderColor = '#2a2a2a'
-          btn.style.background = '#1a1a1a'
+          btn.style.color = '#4ade80'
+          btn.style.borderColor = '#4ade80'
+          btn.style.background = '#0a1a0a'
+        } catch {
+          btn.setAttribute('aria-label', 'Could not copy code')
+          btn.innerHTML = '<span>Copy failed</span>'
+          btn.style.color = '#ff7777'
+          btn.style.borderColor = '#ff7777'
+        }
+
+        const timer = window.setTimeout(() => {
+          copyTimers.delete(timer)
+          resetButton(btn)
         }, 2000)
+        copyTimers.add(timer)
       })
 
       wrapper.appendChild(btn)
@@ -143,6 +139,7 @@ function useCopyButtons(contentRef, blogId) {
     })
 
     return () => {
+      copyTimers.forEach((timer) => window.clearTimeout(timer))
       if (contentRef.current) {
         contentRef.current.querySelectorAll('.copy-btn-wrapper').forEach(el => el.remove())
       }
@@ -160,31 +157,20 @@ export default function BlogDetail() {
   const [activeId, setActiveId] = useState('')
 
   const blog  = blogs.find(b => b.id === id)
-  const sortedBlogs = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date))
-  const index = sortedBlogs.findIndex(b => b.id === id)
-  const prev  = index > 0 ? sortedBlogs[index - 1] : null
-  const next  = index < sortedBlogs.length - 1 ? sortedBlogs[index + 1] : null
-
-  useEffect(() => { window.scrollTo(0, 0) }, [id])
-  useCopyButtons(contentRef, id)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id)
-        })
-      },
-      { rootMargin: '0px 0px -80% 0px' }
-    )
-
-    const headings = contentRef.current?.querySelectorAll('h2')
-    headings?.forEach((h) => observer.observe(h))
-
-    return () => observer.disconnect()
-  }, [blog])
-
-  usePageMeta(
+  const index = SORTED_BLOGS.findIndex(b => b.id === id)
+  const prev  = index > 0 ? SORTED_BLOGS[index - 1] : null
+  const next  = index >= 0 && index < SORTED_BLOGS.length - 1 ? SORTED_BLOGS[index + 1] : null
+  const tocHeadings = useMemo(() => (
+    blog?.content.match(/<h2>(.*?)<\/h2>/g)?.map((heading) => {
+      const text = heading.replace(/<\/?h2>/g, '')
+      return { text, id: text.toLowerCase().replace(/\s+/g, '-') }
+    }) || []
+  ), [blog])
+  const articleHtml = useMemo(() => blog?.content.replace(/<h2>(.*?)<\/h2>/g, (match, text) => {
+    const headingId = text.toLowerCase().replace(/\s+/g, '-')
+    return `<h2 id="${headingId}">${text}</h2>`
+  }) || '', [blog])
+  const pageMeta = useMemo(() => (
     blog
       ? {
           title: blog.title,
@@ -198,8 +184,8 @@ export default function BlogDetail() {
             '@type': 'BlogPosting',
             headline: blog.title,
             description: blog.excerpt,
-            datePublished: blog.date,
-            dateModified: blog.date,
+            datePublished: new Date(blog.date).toISOString().slice(0, 10),
+            dateModified: new Date(blog.date).toISOString().slice(0, 10),
             author: {
               '@type': 'Person',
               name: SITE.author,
@@ -228,7 +214,34 @@ export default function BlogDetail() {
           noindex: true,
           jsonLd: null,
         }
-  )
+  ), [blog, id])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    setTocOpen(false)
+    setActiveId('')
+  }, [id])
+  useCopyButtons(contentRef, id)
+
+  useEffect(() => {
+    if (typeof window.IntersectionObserver !== 'function') return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id)
+        })
+      },
+      { rootMargin: '0px 0px -80% 0px' }
+    )
+
+    const headings = contentRef.current?.querySelectorAll('h2')
+    headings?.forEach((h) => observer.observe(h))
+
+    return () => observer.disconnect()
+  }, [blog])
+
+  usePageMeta(pageMeta)
 
   if (!blog) {
     return (
@@ -246,7 +259,6 @@ export default function BlogDetail() {
 
   return (
     <>
-      <Cursor />
       <ScrollProgress />
 
       {/* Nav */}
@@ -284,6 +296,7 @@ export default function BlogDetail() {
             <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'20px',flexWrap:'wrap'}}>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'4px 12px',borderRadius:'2px'}}>{blog.category}</span>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>{blog.date}</span>
+              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>By {SITE.author}</span>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#555'}}>· {blog.readTime}</span>
             </div>
             <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(32px,5.5vw,72px)',lineHeight:.95,letterSpacing:'-.01em',color:'var(--cream)',marginBottom:'20px'}}>
@@ -320,9 +333,7 @@ export default function BlogDetail() {
                 Table of Contents
               </div>
               <nav style={{display:'flex',flexDirection:'column',gap:'8px'}}>
-                {blog.content.match(/<h2>(.*?)<\/h2>/g)?.map((h, i) => {
-                  const text = h.replace(/<\/?h2>/g, '');
-                  const id = text.toLowerCase().replace(/\s+/g, '-');
+                {tocHeadings.map(({ text, id }, i) => {
                   return (
                     <a
                       key={i}
@@ -347,12 +358,7 @@ export default function BlogDetail() {
             <div
               ref={contentRef}
               className="blog-content"
-              dangerouslySetInnerHTML={{
-                __html: blog.content.replace(/<h2>(.*?)<\/h2>/g, (match, p1) => {
-                  const id = p1.toLowerCase().replace(/\s+/g, '-');
-                  return `<h2 id="${id}">${p1}</h2>`;
-                })
-              }}
+              dangerouslySetInnerHTML={{ __html: articleHtml }}
             />
           </div>
 
@@ -360,9 +366,11 @@ export default function BlogDetail() {
           {isMobile && (
             <>
               <button
+                aria-label="Open table of contents"
+                aria-expanded={tocOpen}
                 onClick={() => setTocOpen(true)}
                 style={{
-                  position:'fixed',bottom:'30px',right:'20px',zIndex:200,
+                  position:'fixed',bottom:'calc(142px + env(safe-area-inset-bottom))',right:'20px',zIndex:950,
                   width:'48px',height:'48px',borderRadius:'50%',background:'var(--accent)',
                   color:'#fff',border:'none',cursor:'pointer',boxShadow:'0 4px 12px rgba(0,0,0,0.2)',
                   display:'flex',alignItems:'center',justifyContent:'center'
@@ -378,12 +386,10 @@ export default function BlogDetail() {
                 }}>
                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'20px'}}>
                     <div style={{fontFamily:"'Syne',sans-serif",fontSize:'16px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',color:'var(--ink)'}}>Contents</div>
-                    <button onClick={() => setTocOpen(false)} style={{background:'none',border:'none',fontSize:'24px',cursor:'pointer',color:'var(--ink)'}}>&times;</button>
+                    <button aria-label="Close table of contents" onClick={() => setTocOpen(false)} style={{background:'none',border:'none',fontSize:'24px',cursor:'pointer',color:'var(--ink)'}}>&times;</button>
                   </div>
                   <nav style={{display:'flex',flexDirection:'column',gap:'16px'}}>
-                    {blog.content.match(/<h2>(.*?)<\/h2>/g)?.map((h, i) => {
-                      const text = h.replace(/<\/?h2>/g, '');
-                      const id = text.toLowerCase().replace(/\s+/g, '-');
+                    {tocHeadings.map(({ text, id }, i) => {
                       return (
                         <a
                           key={i}

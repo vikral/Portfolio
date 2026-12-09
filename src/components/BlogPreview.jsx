@@ -1,13 +1,15 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { blogs } from '../data/blogs.js'
+import { blogIndex } from 'virtual:blog-index'
 import { useFadeIn } from '../hooks/useFadeIn.js'
 import { useResponsive } from '../hooks/useResponsive.js'
+import { SITE } from '../seo/siteConfig.js'
 
 const CATEGORY_COLORS = {
   WordPress:'#E84B2B', Angular:'#DD0031', WooCommerce:'#7F54B3',
   PHP:'#777BB4', Laravel:'#FF2D20', CSS:'#264DE4', MySQL:'#00758F',
-  JavaScript:'#F7DF1E', DevOps:'#2496ED', 'Best Practices':'#2A7A2A', Career:'#C8A97E',
+  JavaScript:'#F7DF1E', DevOps:'#2496ED', AI:'#7C5CE7',
+  'Best Practices':'#2A7A2A', Career:'#C8A97E',
 }
 
 export default function BlogPreview() {
@@ -15,7 +17,9 @@ export default function BlogPreview() {
   const { isMobile, isTablet } = useResponsive()
   const px = isMobile ? '20px' : isTablet ? '32px' : '48px'
   const py = isMobile ? '72px' : '120px'
-  const recent = blogs.slice(0, 3)
+  const recent = [...blogIndex]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 3)
 
   return (
     <section style={{padding:`${py} ${px}`,borderTop:'1px solid var(--light)',background:'var(--ink)',color:'var(--cream)'}}>
@@ -30,7 +34,7 @@ export default function BlogPreview() {
           </div>
         </div>
         <Link to="/blog" ref={ref2} style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color:'var(--warm)',textDecoration:'none',display:'flex',alignItems:'center',gap:'10px',borderBottom:'1px solid var(--warm)',paddingBottom:'4px',flexShrink:0}}>
-          All {blogs.length} Articles →
+          All Articles →
         </Link>
       </div>
 
@@ -62,6 +66,7 @@ function PreviewCard({ blog }) {
       <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'16px',flexWrap:'wrap'}}>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'3px 10px'}}>{blog.category}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#555'}}>{blog.date}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#777'}}>By {SITE.author}</span>
       </div>
       <h3 style={{fontFamily:"'Syne',sans-serif",fontSize: isMobile?'15px':'17px',fontWeight:800,color:'var(--cream)',marginBottom:'10px',lineHeight:1.3,transition:'color .3s'}}>
         {blog.title}

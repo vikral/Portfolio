@@ -3,24 +3,38 @@ import { Link } from 'react-router-dom'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { SITE, absoluteUrl } from '../seo/siteConfig.js'
-import Cursor from '../components/Cursor.jsx'
 import Footer from '../components/Footer.jsx'
+import bikeImage from '../assets/bikes.jpg'
+import booksImage from '../assets/books.jpg'
 
 /* ── Scroll progress ── */
 function ScrollProgress() {
-  const [p, setP] = useState(0)
+  const progressRef = useRef(null)
   useEffect(() => {
+    let frame = 0
     const fn = () => {
-      const el = document.documentElement
-      const h  = el.scrollHeight - el.clientHeight
-      setP(h > 0 ? ((el.scrollTop || document.body.scrollTop) / h) * 100 : 0)
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const el = document.documentElement
+        const maxScroll = el.scrollHeight - el.clientHeight
+        const top = el.scrollTop || document.body.scrollTop
+        const progress = maxScroll > 0 ? Math.min(100, Math.max(0, (top / maxScroll) * 100)) : 0
+        if (progressRef.current) progressRef.current.style.width = `${progress}%`
+      })
     }
     window.addEventListener('scroll', fn, { passive: true })
-    return () => window.removeEventListener('scroll', fn)
+    window.addEventListener('resize', fn, { passive: true })
+    fn()
+    return () => {
+      window.removeEventListener('scroll', fn)
+      window.removeEventListener('resize', fn)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [])
   return (
     <div style={{position:'fixed',top:0,left:0,right:0,height:'4px',zIndex:9999,background:'var(--light)'}}>
-      <div style={{height:'100%',width:`${p}%`,background:'var(--accent)',transition:'width .05s linear'}}/>
+      <div ref={progressRef} style={{height:'100%',width:'0%',background:'var(--accent)',transition:'width .05s linear'}}/>
     </div>
   )
 }
@@ -30,19 +44,37 @@ function Counter({ target, suffix='' }) {
   const [val, setVal] = useState(0)
   const ref = useRef(null)
   useEffect(() => {
+    if (typeof window.IntersectionObserver !== 'function') {
+      setVal(target)
+      return
+    }
+    let cleanupAnimation = () => {}
     const obs = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       obs.disconnect()
-      let n = 0
-      const step = target / 50
-      const t = setInterval(() => {
-        n += step
-        if (n >= target) { setVal(target); clearInterval(t) }
-        else setVal(Math.floor(n))
-      }, 20)
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        setVal(target)
+        return
+      }
+
+      const duration = 1000
+      let startTime
+      let frame = 0
+      const animate = (timestamp) => {
+        if (startTime === undefined) startTime = timestamp
+        const progress = Math.min(1, (timestamp - startTime) / duration)
+        setVal(Math.floor(target * progress))
+        if (progress < 1) frame = window.requestAnimationFrame(animate)
+      }
+      frame = window.requestAnimationFrame(animate)
+      obs.disconnect()
+      cleanupAnimation = () => window.cancelAnimationFrame(frame)
     }, { threshold: 0.5 })
     if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
+    return () => {
+      obs.disconnect()
+      cleanupAnimation()
+    }
   }, [target])
   return <span ref={ref}>{val}{suffix}</span>
 }
@@ -52,6 +84,10 @@ function FadeIn({ children, delay=0, style={} }) {
   const ref = useRef(null)
   const [vis, setVis] = useState(false)
   useEffect(() => {
+    if (typeof window.IntersectionObserver !== 'function' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setVis(true)
+      return
+    }
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setVis(true); obs.disconnect() }
     }, { threshold: 0.1 })
@@ -103,8 +139,23 @@ function Glitch({ text, size='clamp(56px,10vw,140px)', color='var(--ink)' }) {
 /* ── Flip card ── */
 function FlipCard({ front, back, frontBg='var(--cream)', backBg='var(--ink)' }) {
   const [flipped, setFlipped] = useState(false)
+  const toggle = () => setFlipped(value => !value)
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      toggle()
+    }
+  }
+
   return (
-    <div onClick={() => setFlipped(f => !f)} style={{perspective:'1000px',cursor:'pointer',height:'100%'}}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      onClick={toggle}
+      onKeyDown={handleKeyDown}
+      style={{perspective:'1000px',cursor:'pointer',height:'100%'}}
+    >
       <div style={{position:'relative',transformStyle:'preserve-3d',transition:'transform .7s cubic-bezier(.4,0,.2,1)',transform:flipped?'rotateY(180deg)':'none',minHeight:'240px',height:'100%'}}>
         <div style={{position:'absolute',inset:0,backfaceVisibility:'hidden',WebkitBackfaceVisibility:'hidden',background:frontBg,border:'1px solid var(--light)',padding:'32px 28px',display:'flex',flexDirection:'column',justifyContent:'space-between'}}>
           {front}
@@ -168,12 +219,14 @@ function QuoteSlider() {
   const [animating, setAnimating] = useState(false)
   const [direction, setDirection] = useState('up') // 'up' | 'down'
   const timerRef = useRef(null)
+  const transitionTimerRef = useRef(null)
 
   const goTo = (idx, dir = 'up') => {
     if (animating) return
+    window.clearTimeout(transitionTimerRef.current)
     setDirection(dir)
     setAnimating(true)
-    setTimeout(() => {
+    transitionTimerRef.current = window.setTimeout(() => {
       setCurrent(idx)
       setAnimating(false)
     }, 420)
@@ -185,7 +238,10 @@ function QuoteSlider() {
   // Auto-advance every 5 seconds
   useEffect(() => {
     timerRef.current = setInterval(next, 5000)
-    return () => clearInterval(timerRef.current)
+    return () => {
+      clearInterval(timerRef.current)
+      window.clearTimeout(transitionTimerRef.current)
+    }
   }, [current])
 
   const q = rashmirathiQuotes[current]
@@ -341,8 +397,11 @@ function HorizontalScroll() {
     const track   = trackRef.current
     if (!section || !track) return
 
+    let frame = 0
     const handleScroll = () => {
-      const rect   = section.getBoundingClientRect()
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
       const sticky = section.offsetTop
       const scrolled = window.scrollY - sticky
 
@@ -350,14 +409,21 @@ function HorizontalScroll() {
       const maxScroll = track.scrollWidth - window.innerWidth
       const sectionH  = section.offsetHeight - window.innerHeight
 
-      if (scrolled < 0 || scrolled > sectionH) return
+      if (sectionH <= 0 || maxScroll <= 0 || scrolled < 0 || scrolled > sectionH) return
 
       const progress = scrolled / sectionH
       track.style.transform = `translateX(-${progress * maxScroll}px)`
+      })
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleScroll, { passive: true })
+    handleScroll()
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [isMobile])
 
   // Mobile: just a normal horizontal snap scroll
@@ -534,7 +600,7 @@ function MovieCard({ film, delay }) {
           <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(20px,2.5vw,28px)',color:'var(--cream)',lineHeight:1,marginBottom:'8px'}}>{film.title}</div>
           <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:'var(--accent)',color:'#fff',padding:'3px 10px'}}>{film.tag}</span>
         </div>
-        <p style={{fontSize:'14px',color:hover?'#888':'#444',fontWeight:300,lineH:1.7,transition:'color .3s'}}>{film.note}</p>
+        <p style={{fontSize:'14px',color:hover?'#888':'#444',fontWeight:300,lineHeight:1.7,transition:'color .3s'}}>{film.note}</p>
       </div>
     </FadeIn>
   )
@@ -585,8 +651,10 @@ function TwoTruthsLie() {
         margin: '0 auto'
       }}>
         {options.map((opt, i) => (
-          <div
+          <button
+            type="button"
             key={i}
+            aria-pressed={selected === i}
             onClick={() => handleChoice(i)}
             style={{
               padding: '32px 24px',
@@ -607,6 +675,7 @@ function TwoTruthsLie() {
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '15px',
               lineHeight: 1.6,
+              fontWeight: 400,
               position: 'relative',
               boxShadow: selected === i ? '0 0 0 3px var(--accent)' : 'none'
             }}
@@ -615,7 +684,7 @@ function TwoTruthsLie() {
             {revealed && opt.isLie && (
               <span style={{position:'absolute',top:'10px',right:'10px',fontSize:'12px',fontWeight:700,color:'#fff'}}>LIE!</span>
             )}
-          </div>
+          </button>
         ))}
       </div>
 
@@ -715,7 +784,6 @@ export default function KnowMe() {
 
   return (
     <>
-      <Cursor />
       <ScrollProgress />
 
       {/* NAV */}
@@ -817,7 +885,7 @@ export default function KnowMe() {
                   boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
                 }}>
                   <div style={{position:'absolute',inset:0,background:'linear-gradient(135deg,rgba(232,75,43,.1),transparent)',zIndex:1,pointerEvents:'none'}}/>
-                  <img src="/about-image.png" alt="My story" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center top',display:'block',transform:'scaleX(-1)'}}/>
+                  <img src="/about-image.jpg" alt="Shubham Kumar, also known as Vikral" loading="lazy" decoding="async" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center top',display:'block',transform:'scaleX(-1)'}}/>
                 </div>
             </FadeIn>
             <div style={{display:'flex',flexDirection:'column',gap:'28px'}}>
@@ -830,7 +898,7 @@ export default function KnowMe() {
                 <FadeIn key={i} delay={i*80}>
                   <div style={{display:'flex',gap:'20px',alignItems:'flex-start'}}>
                     <span style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'36px',color:'#1f1f1f',lineHeight:1,flexShrink:0,marginTop:'-4px'}}>{item.marker}</span>
-                    <p style={{fontSize:'15px',color:'#666',fontWeight:300,lineH:1.9}}>{item.text}</p>
+                    <p style={{fontSize:'15px',color:'#666',fontWeight:300,lineHeight:1.9}}>{item.text}</p>
                   </div>
                 </FadeIn>
               ))}
@@ -891,17 +959,11 @@ export default function KnowMe() {
             <FadeIn style={{gridRow:isMobile?'auto':'span 2'}}>
               <div style={{background:'#0d0d0d',padding:isMobile?'40px 24px':'56px 48px',height:'100%',position:'relative',overflow:'hidden',display:'flex',flexDirection:'column',gap:'20px'}}>
                 <div style={{position:'absolute',bottom:'-20px',right:'-10px',fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(80px,12vw,160px)',color:'#111',lineHeight:1,pointerEvents:'none',userSelect:'none'}}>DRIVE</div>
-                {/* Bike image placeholder */}
-                <div style={{width:'100%',aspectRatio:'16/9',background:'linear-gradient(135deg,#161616,#0a0a0a)',border:'1px solid #1f1f1f',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',position:'relative',overflow:'hidden',flexShrink:0}}>
-                  <div style={{position:'absolute',inset:0,background:'linear-gradient(135deg,rgba(232,75,43,.06),transparent)'}}/>
-                  <span style={{fontSize:'40px',position:'relative',zIndex:1}}>🏍️</span>
-                  <span style={{fontFamily:"'Syne',sans-serif",fontSize:'8px',color:'#222',position:'relative',zIndex:1,letterSpacing:'.15em',textTransform:'uppercase'}}>Add bike photo → /images/bike.jpg</span>
-                </div>
+                <img src={bikeImage} alt="Motorbike ready for an open road ride" loading="lazy" decoding="async" style={{width:'100%',aspectRatio:'16/9',objectFit:'cover',border:'1px solid #1f1f1f',flexShrink:0}} />
                 <div style={{position:'relative',zIndex:1}}>
                   <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(28px,4vw,44px)',color:'var(--cream)',marginBottom:'12px',lineHeight:1}}>Mountain Drives & Open Roads</div>
-                  <p style={{fontSize:0,color:'#666',fontWeight:300,lineH:1.9,maxWidth:'400px'}}>
-                    <span style={{fontSize:'14px'}}>Long drives toward the mountains are where I reset. The road gets quieter, the air changes, and the next bend asks for your full attention. It is time away from notifications and deadlines, with enough space to think clearly and return with fresh perspective.</span>
-                    There's a specific freedom in a car winding through mountain passes before the world wakes up. No notifications. No deadlines. Just the climb, the view, and thoughts. I drive to reset — my meditation and most productive thinking time.
+                  <p style={{fontSize:'14px',color:'#666',fontWeight:300,lineHeight:1.9,maxWidth:'400px'}}>
+                    Long drives toward the mountains are where I reset. The road gets quieter, the air changes, and the next bend asks for your full attention. It is time away from notifications and deadlines, with enough space to think clearly and return with fresh perspective.
                   </p>
                   <div style={{marginTop:'20px',display:'flex',gap:'8px',flexWrap:'wrap'}}>
                     {['Mountain Roads','Highway Drives','Dawn Starts','Weekend Escapes'].map(t=>(
@@ -914,11 +976,7 @@ export default function KnowMe() {
             {/* Books */}
             <FadeIn delay={100}>
               <div style={{background:'#111',padding:isMobile?'36px 24px':'44px 40px',borderBottom:'2px solid #1a1a1a',display:'flex',flexDirection:'column',gap:'16px'}}>
-                {/* Book image placeholder */}
-                <div style={{width:'100%',aspectRatio:'16/7',background:'#0d0d0d',border:'1px solid #1f1f1f',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',overflow:'hidden',flexShrink:0}}>
-                  <span style={{fontSize:'24px'}}>📖</span>
-                  <span style={{fontFamily:"'Syne',sans-serif",fontSize:'8px',color:'#222',letterSpacing:'.15em',textTransform:'uppercase'}}>/images/books.jpg</span>
-                </div>
+                <img src={booksImage} alt="Books and reading" loading="lazy" decoding="async" style={{width:'100%',aspectRatio:'16/7',objectFit:'cover',border:'1px solid #1f1f1f',flexShrink:0}} />
                 <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(22px,3vw,32px)',color:'var(--cream)',lineHeight:1}}>Hindi Literature & Beyond</div>
                 <p style={{fontSize:'14px',color:'#555',fontWeight:300,lineHeight:1.8}}>Gunaho Ka Devta broke me open at 19. Rashmirathi gave me Karna. Literature does what no tutorial can — it changes how you see everything.</p>
               </div>

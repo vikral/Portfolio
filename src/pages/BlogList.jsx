@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { blogs } from '../data/blogs.js'
+import { blogIndex as blogs } from 'virtual:blog-index'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { useFadeIn } from '../hooks/useFadeIn.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { SITE, absoluteUrl } from '../seo/siteConfig.js'
 import Footer from '../components/Footer.jsx'
-import Cursor from '../components/Cursor.jsx'
 
 const CATEGORY_COLORS = {
   WordPress:      '#E84B2B',
@@ -18,11 +17,44 @@ const CATEGORY_COLORS = {
   MySQL:          '#00758F',
   JavaScript:     '#F7DF1E',
   DevOps:         '#2496ED',
+  AI:             '#7C5CE7',
   'Best Practices':'#2A7A2A',
   Career:         '#C8A97E',
 }
 
 const ALL = 'All'
+const SORTED_BLOGS = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date))
+const CATEGORIES = [ALL, ...Array.from(new Set(blogs.map((blog) => blog.category))).sort((a, b) => a.localeCompare(b))]
+const BLOG_LIST_META = {
+  title: 'Blog — Web Development, WordPress & Engineering Notes',
+  description:
+    'Articles on WordPress, Angular, PHP, WooCommerce, performance, accessibility, and modern web development by Software Engineer Shubham Kumar.',
+  path: '/blog',
+  type: 'website',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': absoluteUrl('/blog'),
+    name: 'Vikral Blog',
+    description:
+      'Web development articles on WordPress, Angular, PHP, performance, and engineering best practices.',
+    url: absoluteUrl('/blog'),
+    inLanguage: 'en',
+    author: {
+      '@type': 'Person',
+      name: SITE.author,
+      url: absoluteUrl('/'),
+    },
+    blogPost: blogs.map((blog) => ({
+      '@type': 'BlogPosting',
+      headline: blog.title,
+      description: blog.excerpt,
+      datePublished: new Date(blog.date).toISOString().slice(0, 10),
+      url: absoluteUrl(`/blog/${blog.id}`),
+      author: { '@type': 'Person', name: SITE.author },
+    })),
+  },
+}
 
 export default function BlogList() {
   const { isMobile, isTablet } = useResponsive()
@@ -30,57 +62,25 @@ export default function BlogList() {
     window.scrollTo(0, 0)
   }, [])
 
-  usePageMeta({
-    title: 'Blog — Web Development, WordPress & Engineering Notes',
-    description:
-      'Articles on WordPress, Angular, PHP, WooCommerce, performance, accessibility, and modern web development by Software Engineer Shubham Kumar.',
-    path: '/blog',
-    type: 'website',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      '@id': absoluteUrl('/blog'),
-      name: 'Vikral Blog',
-      description:
-        'Web development articles on WordPress, Angular, PHP, performance, and engineering best practices.',
-      url: absoluteUrl('/blog'),
-      inLanguage: 'en',
-      author: {
-        '@type': 'Person',
-        name: SITE.author,
-        url: absoluteUrl('/'),
-      },
-      blogPost: blogs.map((b) => ({
-        '@type': 'BlogPosting',
-        headline: b.title,
-        description: b.excerpt,
-        datePublished: b.date,
-        url: absoluteUrl(`/blog/${b.id}`),
-        author: { '@type': 'Person', name: SITE.author },
-      })),
-    },
-  })
+  usePageMeta(BLOG_LIST_META)
 
   const px = isMobile ? '20px' : isTablet ? '32px' : '48px'
   const ref1 = useFadeIn(0)
   const ref2 = useFadeIn(150)
 
-  const categories = [ALL, ...Array.from(new Set(blogs.map(b => b.category))).sort((a, b) => a.localeCompare(b))]
   const [active, setActive] = useState(ALL)
   const [search, setSearch] = useState('')
 
-  const filtered = blogs
+  const filtered = SORTED_BLOGS
     .filter(b => {
       const matchCat  = active === ALL || b.category === active
       const matchText = b.title.toLowerCase().includes(search.toLowerCase()) ||
                         b.excerpt.toLowerCase().includes(search.toLowerCase())
       return matchCat && matchText
     })
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
 
   return (
     <>
-      <Cursor />
       {/* Nav */}
       <nav style={{
         position:'fixed',top:0,left:0,right:0,zIndex:100,
@@ -137,7 +137,7 @@ export default function BlogList() {
         }}>
           {/* Category pills */}
           <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-            {categories.map(cat => (
+            {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => setActive(cat)} style={{
                 fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,
                 letterSpacing:'.15em',textTransform:'uppercase',
@@ -233,6 +233,7 @@ function BlogCard({ blog, index }) {
       <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'12px',flexWrap:'wrap'}}>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'3px 10px',borderRadius:'2px'}}>{blog.category}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>{blog.date}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>By {SITE.author}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#666':'var(--light)',transition:'color .35s'}}>· {blog.readTime}</span>
       </div>
 

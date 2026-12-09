@@ -7,6 +7,9 @@ export function useFadeIn(delay = 0) {
     const el = ref.current;
     if (!el) return;
 
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion || typeof window.IntersectionObserver !== 'function') return
+
     el.style.opacity = '0';
     el.style.transform = 'translateY(30px)';
     el.style.transition = `opacity .7s ease ${delay}ms, transform .7s ease ${delay}ms`;
