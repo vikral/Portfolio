@@ -10,7 +10,8 @@ import Footer from '../components/Footer.jsx'
 const CATEGORY_COLORS = {
   WordPress:'#E84B2B', Angular:'#DD0031', WooCommerce:'#7F54B3',
   PHP:'#777BB4', Laravel:'#FF2D20', CSS:'#264DE4', MySQL:'#00758F',
-  JavaScript:'#F7DF1E', DevOps:'#2496ED', 'Best Practices':'#2A7A2A', Career:'#C8A97E',
+  JavaScript:'#F7DF1E', DevOps:'#2496ED', AI:'#7C5CE7',
+  'Best Practices':'#2A7A2A', Career:'#C8A97E',
 }
 
 /* ── Copy-code button injected into every <pre><code> block ── */
@@ -282,6 +283,7 @@ export default function BlogDetail() {
             <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'20px',flexWrap:'wrap'}}>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'4px 12px',borderRadius:'2px'}}>{blog.category}</span>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>{blog.date}</span>
+              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>By {SITE.author}</span>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#555'}}>· {blog.readTime}</span>
             </div>
             <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(32px,5.5vw,72px)',lineHeight:.95,letterSpacing:'-.01em',color:'var(--cream)',marginBottom:'20px'}}>

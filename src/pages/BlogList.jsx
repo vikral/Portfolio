@@ -17,6 +17,7 @@ const CATEGORY_COLORS = {
   MySQL:          '#00758F',
   JavaScript:     '#F7DF1E',
   DevOps:         '#2496ED',
+  AI:             '#7C5CE7',
   'Best Practices':'#2A7A2A',
   Career:         '#C8A97E',
 }
@@ -231,6 +232,7 @@ function BlogCard({ blog, index }) {
       <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'12px',flexWrap:'wrap'}}>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'3px 10px',borderRadius:'2px'}}>{blog.category}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>{blog.date}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>By {SITE.author}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#666':'var(--light)',transition:'color .35s'}}>· {blog.readTime}</span>
       </div>
 

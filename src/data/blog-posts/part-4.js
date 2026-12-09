@@ -1067,5 +1067,246 @@ jobs:
     excerpt: "A practical comparison of Claude Fable 5.1 in Claude Code and GPT-6 Astra: long-running coding, tools, cost, safeguards, and how to evaluate both on your own repository.",
     cover: "",
     content: "<h2>A Workflow Comparison, Not a Benchmark Trophy</h2>\n\n<p>Claude Fable 5.1 and GPT-6 Astra are both built for difficult, multi-step work. That does not make them interchangeable. The useful question is not which model wins a single prompt, but which system helps your team produce a correct, reviewable change in a real repository with your tests, tools, policies, and time constraints.</p>\n\n<p>Anthropic positions Fable 5.1 for long-running agentic coding and knowledge work, while OpenAI positions GPT-6 Astra for complex reasoning, coding, computer use, research, and document creation. Both are broad claims. For engineering teams, the practical measure remains boring and important: can the agent understand an unfamiliar codebase, make a scoped change, verify it, and clearly state what remains uncertain?</p>\n\n<h2>Where Claude Fable 5.1 Fits</h2>\n\n<p>Fable 5.1 is designed around sustained agentic work. Anthropic describes a model that can carry out long, multi-step coding and research tasks, verify its work, and pursue root causes instead of superficial symptoms. In Claude Code, that orientation is most useful when the objective is durable: trace a production issue, map dependencies across services, implement a feature with tests, or improve a system over several iterations.</p>\n\n<p>The advantage is not simply that an agent can run for longer. It is that it can build and maintain a working model of the problem while it does. The risk is equally clear: long-running agents need strong boundaries. Define the directories and commands they may use, prohibit access to secrets, set a budget, and require a checkpoint before any destructive or external action.</p>\n\n<h2>Where GPT-6 Astra Fits</h2>\n\n<p>GPT-6 Astra combines configurable reasoning with a broad tool surface in the Responses API. Official documentation lists web search, file search, code interpreter, hosted shell, computer use, MCP, skills, and apply-patch support. That makes Astra especially useful when code work is inseparable from research, documentation, browser-based verification, or work spread across several systems.</p>\n\n<p>Its reasoning effort can be set from low through max. Treat that as a budget control, not a quality switch. Routine test changes and narrow UI fixes need a constrained, fast workflow. Ambiguous incidents, migrations, and documentation-backed integrations are better candidates for higher effort because the model has more uncertainty to resolve.</p>\n\n<h2>What Actually Matters in a Repository</h2>\n\n<ul><li><strong>Context discipline:</strong> Astra documents a 1.05 million-token context window and 128,000 maximum output tokens. Large context is helpful, but selective retrieval and a clean problem statement matter more than loading every file.</li><li><strong>Tool boundaries:</strong> Astra offers a broad hosted and developer-controlled toolchain. Fable 5.1 is strongly oriented around Claude Code and long-running tool use. Choose the environment that best matches your existing permissions and observability.</li><li><strong>Verification:</strong> neither model should be trusted because it sounds confident. Require tests, diff inspection, migration checks, and an explicit list of unverified assumptions.</li><li><strong>Handoff quality:</strong> a useful agent leaves a concise summary of changed files, commands run, results, and follow-up risks.</li></ul>\n\n<h2>Cost: Measure the Complete Task</h2>\n\n<p>At published standard API rates, Fable 5.1 and GPT-6 Astra both list $10 per million input tokens and $50 per million output tokens. The details differ: Anthropic says Fable 5.1 cache reads cost $0.25 per million tokens, while OpenAI lists Astra cached input at $1 per million tokens and has separate charges for certain tools. These numbers are inputs to a budget, not the budget itself.</p>\n\n<p>Measure cost per accepted outcome. Include loaded context, tool calls, retries, human review time, tests that caught mistakes, and follow-up fixes. A cheap run that creates an authorization bug is expensive. A frontier run that repeatedly reads stale context can also be expensive. Build a small evaluation suite from your own tickets before choosing a default model.</p>\n\n<h2>Safety and Governance Are Features</h2>\n\n<p>Fable 5.1 uses production safeguards that can intervene on cybersecurity and life-sciences requests. Anthropic says its updated safeguards reduce false positives for defensive security work while continuing to restrict exploit development. That may fit teams that value a strong policy boundary, but their workflow should still handle a refusal or fallback gracefully.</p>\n\n<p>Astra can operate with high-impact tools, so access control matters just as much. Keep credentials out of prompts, scope filesystem and network permissions, require review before deployments or destructive commands, and retain logs. AI does not replace change management; it amplifies whatever permissions and validation loops it receives.</p>\n\n<h2>A Fair Evaluation Plan</h2>\n\n<ol><li>Choose 10 to 20 closed, representative tasks: bug fixes, tests, a small feature, code review, and a documentation-backed integration change.</li><li>Give both systems the same repository state, acceptance criteria, time budget, and permission boundaries.</li><li>Score correctness, test quality, unnecessary diff size, security issues, time to a reviewable result, cost, and clarity of the final handoff.</li><li>Repeat tasks enough times to avoid treating one lucky run as a product decision.</li><li>Route by task type after the evaluation. A lower-cost model may handle routine work while Fable or Astra handles ambiguous, high-leverage investigations.</li></ol>\n\n<h2>The Practical Decision</h2>\n\n<p>Choose Claude Fable 5.1 in Claude Code when the priority is a deeply sustained coding run that must investigate, implement, test, and continue across a large codebase. Choose GPT-6 Astra when the task benefits from configurable reasoning combined with web and file research, computer use, and the wider Responses API toolchain.</p>\n\n<p>For most teams, the strongest answer is not loyalty to one model. It is a disciplined workflow: define the task, limit authority, require evidence, evaluate outcomes on your own code, and let the model earn the next level of autonomy.</p>\n\n<h2>Primary Sources</h2>\n\n<ul><li><a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-1\" target=\"_blank\" rel=\"noreferrer\">Anthropic: Claude Fable 5.1 and Claude Mythos 5.1</a></li><li><a href=\"https://developers.openai.com/api/docs/models/gpt-6-astra\" target=\"_blank\" rel=\"noreferrer\">OpenAI: GPT-6 Astra model documentation</a></li></ul>"
+  },
+{
+    id: "why-ai-generated-websites-look-the-same",
+    title: "Why AI-Generated Websites All Look the Same — And How to Build a Website That Actually Stands Out",
+    date: "December 9, 2026",
+    category: "AI",
+    readTime: "10 min read",
+    excerpt: "AI can speed up website development, but generic prompts often produce generic results. Learn how to build distinctive, effective websites with thoughtful design, sound engineering, and clear business goals.",
+    cover: "",
+    content: `
+<p>Artificial intelligence has changed the way we approach website design and development. Work that previously took days or weeks can now be prototyped in minutes with AI-powered website builders and coding assistants.</p>
+
+<p>But while AI is making website development faster, it is also introducing an interesting problem: <strong>the internet is starting to lose its visual identity.</strong></p>
+
+<p>Visit a few recently developed AI-generated websites, and you may notice a familiar pattern:</p>
+<ul>
+  <li>Similar typography and color palettes.</li>
+  <li>Repetitive gradients and glass-like effects.</li>
+  <li>Rounded cards and oversized hero sections.</li>
+  <li>Predictable layouts, animations, and marketing copy.</li>
+</ul>
+<p>Different businesses, industries, and audiences can end up with nearly identical digital experiences.</p>
+
+<p>As a web developer with over five years of experience in WordPress, PHP, frontend development, and custom web solutions, I believe AI should enhance creativity rather than replace it.</p>
+
+<p>The real question is not whether we should use AI for website development. It is whether we are using it effectively.</p>
+
+<h2>Why Do AI-Generated Websites Look So Similar?</h2>
+<p>AI website builders rely on existing design patterns, development frameworks, and commonly used interface components.</p>
+<p>When developers provide broad instructions without defining a clear brand identity, AI often produces a conventional design that meets the basic requirements without offering anything distinctive.</p>
+<p>This is not exclusively an AI problem. Template-based website development created thousands of websites with nearly identical layouts before generative AI became popular. AI has simply accelerated the process.</p>
+<p>The challenge is no longer just generating a website. It is creating one that deserves to be remembered.</p>
+
+<h2>A Beautiful Website Is Not Necessarily an Effective Website</h2>
+<p>A visually attractive website does not automatically deliver business results. A site can have impressive animations, modern typography, and a polished interface while still failing to generate leads, attract organic traffic, or convert visitors into customers.</p>
+<p>An effective business website needs to answer several fundamental questions:</p>
+<ul>
+  <li>Can visitors immediately understand what the business offers?</li>
+  <li>Is the website targeting the right audience?</li>
+  <li>Can search engines discover and understand its content?</li>
+  <li>Does it load quickly across different devices?</li>
+  <li>Is the navigation intuitive and accessible?</li>
+  <li>Does it establish credibility and provide a clear path to becoming a customer?</li>
+</ul>
+<p>Answering these questions requires business understanding, technical expertise, and strategic thinking. Generating an attractive interface is only one part of the development process.</p>
+
+<h2>Why Custom Website Development Still Matters in the AI Era</h2>
+<p>Every business has different requirements. An e-commerce website needs a different customer journey from a healthcare website. A SaaS platform requires different functionality from a real estate website. A corporate website has different content needs from an online marketplace.</p>
+<p>Using the same development approach for every business creates limitations. Custom website development lets businesses build digital experiences around their actual requirements instead of adapting their requirements to a template.</p>
+<p>Some advantages include:</p>
+<ul>
+  <li>A distinct brand identity and user experience.</li>
+  <li>Custom functionality and business logic.</li>
+  <li>More control over performance and technical SEO.</li>
+  <li>Scalable architecture and flexible content management.</li>
+  <li>Third-party integrations and improved maintainability.</li>
+</ul>
+<p>AI can accelerate implementation, but developers still need to make the architectural decisions.</p>
+
+<h2>How to Use AI for Website Development Without Losing Creativity</h2>
+<p>Instead of treating AI as an independent website designer, treat it as a development assistant.</p>
+
+<h3>Start With Business Requirements</h3>
+<p>Before selecting a technology stack or generating code, understand the business. Identify its audience, competitors, products, services, customer pain points, and conversion objectives. A website should solve a business problem, not simply demonstrate what an AI tool can generate.</p>
+
+<h3>Create a Custom Design System</h3>
+<p>Define the visual identity before starting development. A well-planned design system should include typography, brand colors, spacing, component styles, responsive behavior, accessibility requirements, and interaction patterns. This creates consistency without making every section look repetitive.</p>
+
+<h3>Provide Meaningful Development Instructions</h3>
+<p>Rather than asking AI to build an entire website from a short description, provide detailed requirements for functionality, content architecture, technical implementation, and user experience.</p>
+<p>Specify which content should be manageable, which sections need reusable components, how service pages should be structured, what visitors need before submitting an inquiry, which systems require integration, and what performance and accessibility standards to follow. The quality of the instructions directly influences the usefulness of the output.</p>
+
+<h3>Review and Refactor AI-Generated Code</h3>
+<p>AI-generated code should not automatically be considered production-ready. Review it for unnecessary dependencies, security vulnerabilities, duplicated logic, inefficient database queries, accessibility issues, and maintainability. AI can write code quickly; understanding whether that code belongs in production is a different skill.</p>
+
+<h2>AI Website Development and Search Engine Optimization (SEO)</h2>
+<p>Many website builders focus primarily on visual output. However, a website that looks good in a browser is not necessarily optimized for search engines.</p>
+<p>An SEO-friendly website requires a strong technical foundation, including:</p>
+<ul>
+  <li>Semantic HTML and a clear heading hierarchy.</li>
+  <li>Unique page titles and meta descriptions.</li>
+  <li>Readable URLs, canonical tags, and relevant structured data.</li>
+  <li>XML sitemaps, robots.txt configuration, and proper redirects.</li>
+  <li>Internal links, optimized images, and descriptive alt text.</li>
+  <li>Mobile responsiveness, Core Web Vitals, and crawlability.</li>
+  <li>Correct HTTP status codes and indexability.</li>
+</ul>
+<p>For JavaScript-based websites, developers must also consider how content is rendered and whether search engines can reliably access important page information. SEO should be integrated from the beginning, not added as an afterthought.</p>
+
+<h2>Preparing Websites for AI Search, GEO, and AEO</h2>
+<p>Search behavior is evolving beyond traditional results pages. Users increasingly discover businesses, products, and services through AI-powered search experiences and conversational assistants. This makes Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) relevant considerations for modern website development.</p>
+<p>Businesses should focus on providing:</p>
+<ul>
+  <li>Clear and accurate business information.</li>
+  <li>Well-structured, authoritative content and direct answers to customer questions.</li>
+  <li>Consistent brand and entity information.</li>
+  <li>Relevant structured data and accessible, crawlable pages.</li>
+  <li>Original insights and demonstrable expertise.</li>
+</ul>
+<p>These practices can help search engines and AI systems understand a website, but they do not guarantee rankings, citations, or inclusion in AI-generated answers. The objective should be to create genuinely useful information that is easy for people and machines to interpret.</p>
+
+<h2>WordPress and AI: A Powerful Combination When Used Correctly</h2>
+<p>WordPress remains a practical solution for businesses that need flexible content management and custom functionality. AI-assisted coding can improve development efficiency without sacrificing control over the final product.</p>
+<p>Instead of relying entirely on prebuilt themes and unnecessary plugins, developers can create solutions tailored to specific business requirements, including:</p>
+<ul>
+  <li>Custom themes, plugins, and Gutenberg blocks.</li>
+  <li>Advanced Custom Fields (ACF), custom post types, and taxonomies.</li>
+  <li>WooCommerce stores and REST API integrations.</li>
+  <li>Dynamic page templates, multilingual sites, and custom search.</li>
+  <li>Automated content workflows and filtering systems.</li>
+</ul>
+<p>This approach gives businesses a website they can manage and extend as their requirements evolve.</p>
+<p>As someone who has worked with custom WordPress development, WooCommerce, Angular, PHP, and JavaScript, I see AI as an opportunity to improve development workflows rather than abandon established engineering principles.</p>
+<p>I have also developed and published <strong>Langly</strong>, a WordPress plugin that helps websites provide language-based experiences through browser language detection.</p>
+<p>WordPress plugin: <a href="https://wordpress.org/plugins/langly/" target="_blank" rel="noopener noreferrer">Langly</a></p>
+
+<h2>Website Performance and Security Cannot Be an Afterthought</h2>
+<p>AI-generated websites can introduce unnecessary complexity if their implementation is not carefully reviewed. Excessive JavaScript, unoptimized images, redundant libraries, and poorly structured code can negatively affect performance.</p>
+<p>AI-generated backend functionality may also introduce security risks if authentication, authorization, and data validation are not properly implemented.</p>
+<p>Before launching a website, evaluate:</p>
+<ul>
+  <li>Page loading performance and database query efficiency.</li>
+  <li>Caching and asset optimization.</li>
+  <li>Input validation and sanitization.</li>
+  <li>Authentication, access controls, and dependency vulnerabilities.</li>
+  <li>Cross-browser compatibility and mobile usability.</li>
+  <li>Backup, recovery, and production deployment configuration.</li>
+</ul>
+<p>A professional website should not only look impressive on launch day. It should remain reliable, secure, and maintainable throughout its lifecycle.</p>
+
+<h2>Will AI Replace Web Developers?</h2>
+<p>AI will change the responsibilities of web developers. Repetitive tasks, initial prototyping, code generation, and debugging assistance can increasingly be accelerated through artificial intelligence.</p>
+<p>However, professional web development involves more than writing code. It requires understanding business requirements, selecting appropriate technologies, solving complex technical problems, integrating systems, maintaining security, and making decisions that affect long-term scalability.</p>
+<p>The developer's role is shifting from writing every line manually toward designing, reviewing, integrating, and maintaining intelligent digital solutions. Developers who combine technical expertise with AI capabilities will be better positioned to adapt.</p>
+<p>The future of web development is not necessarily AI versus developers. It is developers who know how to use AI effectively.</p>
+
+<h2>What Businesses Should Consider Before Building an AI-Generated Website</h2>
+<p>If you are planning to launch a website using AI, consider whether the generated solution meets your long-term requirements:</p>
+<ul>
+  <li>Can the website grow alongside the business?</li>
+  <li>Can its content be updated and managed easily?</li>
+  <li>Is it built for organic search visibility?</li>
+  <li>Does it communicate a unique value proposition?</li>
+  <li>Can it integrate with existing business systems?</li>
+  <li>Is the code secure and maintainable?</li>
+  <li>Does it provide a meaningful customer experience?</li>
+</ul>
+<p>AI-generated prototypes can be an excellent starting point. Turning them into dependable business websites requires additional planning, development, and testing. Saving time during development should not create expensive technical problems later.</p>
+
+<h2>Final Thoughts: Build Websites With Purpose, Not Just Prompts</h2>
+<p>Artificial intelligence has made website creation more accessible than ever. But accessibility does not automatically create originality, quality, or business value.</p>
+<p>The websites that stand out will combine intelligent technology with thoughtful design, strong engineering, useful content, and a genuine understanding of their audience. AI should help developers spend less time on repetitive tasks and more time solving meaningful problems.</p>
+<p><strong>Do not build a website simply because AI can generate one. Build a website because it has a purpose.</strong></p>
+
+<h2>Looking for a Custom WordPress Developer or Web Development Expert?</h2>
+<p>I am <strong>Shubham Kumar</strong>, a Software Engineer and WordPress Developer with over five years of experience building dynamic, scalable, and business-focused web solutions.</p>
+<p>I help businesses, startups, and agencies develop websites that go beyond generic templates and AI-generated designs.</p>
+<p>My areas of expertise include:</p>
+<ul>
+  <li>Custom WordPress development, themes, and plugins.</li>
+  <li>WooCommerce and e-commerce development.</li>
+  <li>AI-assisted website development.</li>
+  <li>Custom PHP and JavaScript development.</li>
+  <li>Angular application development.</li>
+  <li>API integration and automation.</li>
+  <li>Website redesign, technical SEO, performance optimization, maintenance, and security.</li>
+</ul>
+<p>Whether you are looking to build a new website, improve an existing WordPress website, customize an AI-generated design, or develop a scalable web application, I would be happy to discuss your requirements.</p>
+<p><strong>Explore my portfolio and get in touch:</strong></p>
+<p><a href="https://vikral.netlify.app/" target="_blank" rel="noopener noreferrer">vikral.netlify.app</a></p>
+<p>Let's build something that does not look like everything else on the internet.</p>
+
+<hr>
+<p><em>Article inspired by the discussion on AI website design by Mfonobong Umondia, published on DEV Community. Extended with my perspective on custom web development, WordPress, technical SEO, and software engineering.</em></p>
+    `
+  },
+  {
+    id: "ai-generated-websites-are-not-always-effective",
+    title: "AI-Generated Websites: A Business Readiness Checklist Before Launch",
+    date: "December 10, 2026",
+    category: "AI",
+    readTime: "7 min read",
+    excerpt: "Before an AI-built website handles real customers, check its business workflows, forms, privacy, accessibility, performance, search readiness, ownership, and recovery plan.",
+    cover: "",
+    content: `
+<p>An AI-generated website can make an idea look real quickly. But a convincing prototype is not proof that the site is ready to handle customers, personal information, payments, or day-to-day business operations.</p>
+<p>Before launch, evaluate the website against the work it must do. The goal is not to reject AI-generated code; it is to verify the complete customer and business workflow rather than judging only the visible design.</p>
+
+<h2>1. Define What “Ready” Means for Your Business</h2>
+<p>Write down the main actions visitors should be able to complete. These might include requesting a quote, booking an appointment, creating an account, or placing an order. For each action, define what should happen when it succeeds, fails, or receives incomplete information.</p>
+<p>This gives you concrete acceptance criteria. “The contact form looks good” is not a test. “A valid inquiry reaches the right inbox, is stored where the team expects it, and shows a useful confirmation” is.</p>
+
+<h2>2. Test the Full Customer Journey</h2>
+<p>Walk through the site as a first-time visitor on a phone and a desktop. Follow the main journey from the landing page to its intended outcome. Check navigation, calls to action, form labels, confirmation messages, and the next step after completion.</p>
+<p>Test realistic cases, including missing fields, invalid values, slow connections, and a service that is temporarily unavailable. Make sure visitors receive a clear explanation instead of a blank screen or a success message when the action did not complete.</p>
+
+<h2>3. Verify Forms and Integrations End to End</h2>
+<p>A form can appear functional while failing to deliver its data. Submit test entries and confirm they reach the correct destination, such as a CRM, email inbox, booking system, or database. Check validation, duplicate submissions, spam handling, and what happens if the connected service is offline.</p>
+<p>For each integration, identify who owns the account and where its credentials are stored. Do not put secret keys in browser code or public repositories. Use test accounts and test transactions until the complete workflow has been verified.</p>
+
+<h2>4. Review Privacy, Access, and Recovery</h2>
+<p>If the site collects personal or business information, understand what is collected, where it is stored, who can access it, and how long it is retained. Publish accurate privacy information and collect only what the business needs.</p>
+<p>For accounts or administrative tools, check that users can access only the information and actions appropriate to their role. Confirm that backups exist, can be restored, and have a clear owner. A launch plan should also explain how to respond if a form, integration, or important page stops working.</p>
+
+<h2>5. Check the Business Rules Behind the Interface</h2>
+<p>Some of the most important failures are not visual. For a store, test prices, stock, shipping, taxes, payment failures, cancellations, and refunds. For a booking site, test availability, time zones, rescheduling, and confirmation messages. For a service business, check that inquiries are routed and followed up correctly.</p>
+<p>Use test data and verify the outcome in the systems your team actually uses. A polished checkout or booking screen is only one part of a reliable transaction.</p>
+
+<h2>6. Test Accessibility and Real Devices</h2>
+<p>Check that the site works with a keyboard, that focus is visible, and that form fields have understandable labels. Review text contrast, heading order, image alternatives, and error messages. These checks help people use the site in different ways and often expose confusing interface decisions.</p>
+<p>Test common phone and desktop sizes, more than one browser, and a slower network. Look for clipped content, controls that are difficult to tap, layout shifts, and interactions that depend only on a mouse.</p>
+
+<h2>7. Check Performance and Search Basics</h2>
+<p>Test important pages with realistic images and content, not just an empty template. Compress oversized images, remove unnecessary scripts, and verify that the most important content loads promptly. Recheck after adding analytics, chat widgets, or other third-party tools.</p>
+<p>For search readiness, give each important page a clear title and description, use meaningful headings and links, and confirm that the page can be crawled and indexed. Check canonical URLs, redirects, and the sitemap. These steps support discovery but do not guarantee rankings.</p>
+
+<h2>8. Confirm Ownership and Ongoing Maintenance</h2>
+<p>Before committing to a platform, find out how to export the content and code, who controls the domain and hosting, and whether another developer can maintain the site. Document the tools and subscriptions the business depends on.</p>
+<p>Choose an owner for updates, backups, dependency maintenance, and monitoring. A website is not finished when it launches; it needs a routine for keeping content accurate and fixing problems.</p>
+
+<h2>A Practical Pre-Launch Checklist</h2>
+<ul>
+  <li>The primary visitor journey has been tested from start to finish.</li>
+  <li>Forms and integrations deliver data to the expected place.</li>
+  <li>Errors, failed payments, and unavailable services have clear handling.</li>
+  <li>Access, privacy, secret storage, and backups have been reviewed.</li>
+  <li>Key pages work on mobile, by keyboard, and in common browsers.</li>
+  <li>Page metadata, crawlability, redirects, and sitemap are checked.</li>
+  <li>The business knows who maintains the site after launch.</li>
+</ul>
+
+<h2>When to Bring in a Developer</h2>
+<p>Get a qualified developer to review the implementation when the site handles payments, personal data, user accounts, important integrations, or custom business rules. A review is also valuable when you cannot explain where data goes, how to recover from a failure, or how the site can be maintained.</p>
+<p>Ask for a focused review with clear priorities: what must be fixed before launch, what can wait, and how each risk was tested. AI can help build a prototype, while a careful review helps establish whether it meets the business requirements.</p>
+
+<h2>Final Thoughts</h2>
+<p>AI can shorten the path from an idea to a working draft. The responsible next step is to test that draft against real customer journeys, business rules, privacy needs, and maintenance plans.</p>
+<p>Do not launch because the site looks finished. Launch when its important workflows have been checked, its limitations are understood, and someone is responsible for keeping it dependable.</p>
+
+<p>Need help reviewing an AI-built website? <a href="https://vikral.netlify.app/#contact">Get in touch</a>.</p>
+    `
   }
 ]
