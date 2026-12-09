@@ -402,6 +402,21 @@ img { display: block; max-width: 100%; }
   display: block;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 /* ── Experience accordion ──────────────────────────── */
 .experience-item {
   position: relative;
