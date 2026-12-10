@@ -3,6 +3,7 @@ import { useResponsive } from '../hooks/useResponsive.js'
 
 const links = [
   { label:'LinkedIn', short:'in', href:'https://www.linkedin.com/in/vikral/' },
+  { label:'GitHub', short:'gh', href:'https://github.com/vikral/' },
   { label:'Instagram', short:'ig', href:'https://instagram.com/vikral_' },
   { label:'X', short:'𝕏', href:'https://x.com/iamvikral' },
   { label:'Email', short:'@', href:'mailto:vikralshubham1@gmail.com' },

@@ -881,7 +881,7 @@ export default function KnowMe() {
                   </div>
                 </FadeIn>
               ))}
-              <div style={{marginTop:'12px'}}>
+              <div style={{marginTop:'12px',display:'flex',flexWrap:'wrap',gap:'12px'}}>
                 <Link to="/blog" style={{
                   display:'inline-flex',alignItems:'center',gap:'12px',
                   background:'var(--accent)',color:'#fff',
@@ -896,6 +896,19 @@ export default function KnowMe() {
                 >
                   Explore My Writing →
                 </Link>
+                <a
+                  href="/Shubham_Kumar_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display:'inline-flex',alignItems:'center',padding:'12px 24px',
+                    border:'1px solid var(--cream)',borderRadius:'2px',color:'var(--cream)',
+                    fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,
+                    letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none'
+                  }}
+                >
+                  View My Resume ↗
+                </a>
               </div>
             </div>
           </div>
@@ -1034,6 +1047,12 @@ export default function KnowMe() {
               <Link to="/blog" style={{display:'inline-flex',alignItems:'center',gap:'12px',border:'1.5px solid var(--ink)',color:'var(--ink)',fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none',padding:'16px 32px'}}>
                 Read My Blog
               </Link>
+              <a href="/Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'12px',border:'1.5px solid var(--ink)',color:'var(--ink)',fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none',padding:'16px 32px'}}>
+                View My Resume ↗
+              </a>
+              <a href="https://github.com/vikral/" target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'12px',border:'1.5px solid var(--ink)',color:'var(--ink)',fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none',padding:'16px 32px'}}>
+                View GitHub ↗
+              </a>
             </div>
           </FadeIn>
         </section>

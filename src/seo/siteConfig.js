@@ -71,6 +71,7 @@ export function homeJsonLd() {
         ],
         sameAs: [
           'https://www.linkedin.com/in/vikral/',
+          'https://github.com/vikral/',
           'https://instagram.com/vikral_',
           'https://x.com/iamvikral',
         ],

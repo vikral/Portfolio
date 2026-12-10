@@ -34,6 +34,7 @@ export default function Footer() {
         )}
         <div style={{display:'flex',gap:'16px',justifyContent: isMobile ? 'center' : 'flex-end'}}>
           <a href="https://www.linkedin.com/in/vikral/" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>LinkedIn</a>
+          <a href="https://github.com/vikral/" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>GitHub</a>
           <a href="https://instagram.com/vikral_" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>Instagram</a>
           <a href="https://x.com/iamvikral" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>X</a>
         </div>
