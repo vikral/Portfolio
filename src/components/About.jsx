@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import { useResponsive } from '../hooks/useResponsive'
 
-const profileImg = '/og-image.png'
+const profileImg = '/profile.jpg'
 
 export default function About() {
   const ref1 = useFadeIn(0)
@@ -33,6 +33,8 @@ export default function About() {
           <img
             src={profileImg}
             alt="Shubham Vikral"
+            width="783"
+            height="1077"
             loading="lazy"
             decoding="async"
             style={{
@@ -48,7 +50,7 @@ export default function About() {
 
       {/* Text side */}
       <div ref={ref2} style={{paddingTop: isMobile ? '40px' : '0'}}>
-        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent)',display:'flex',alignItems:'center',gap:'12px',marginBottom:'16px'}}>
+        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent-strong)',display:'flex',alignItems:'center',gap:'12px',marginBottom:'16px'}}>
           <span style={{width:'24px',height:'1px',background:'var(--accent)',display:'block'}}/>About Me
         </div>
         <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(40px,7vw,76px)',lineHeight:.9,letterSpacing:'-.01em',marginBottom:'24px'}}>
@@ -62,7 +64,7 @@ export default function About() {
         </p>
         <p style={{fontSize:'15px',color:'var(--mid)',lineHeight:1.9,fontWeight:300,margin:'0 0 24px'}}>
           Want to know more about me?
-          <Link to="/know-me" style={{color:'var(--accent)',textDecoration:'none',fontWeight:600,marginLeft:'6px',borderBottom:'1px solid var(--accent)'}}>Read my full story →</Link>
+          <Link to="/know-me" style={{color:'var(--accent-strong)',textDecoration:'none',fontWeight:600,marginLeft:'6px',borderBottom:'1px solid var(--accent-strong)'}}>Read my full story →</Link>
         </p>
         <div style={{
           display:'grid',

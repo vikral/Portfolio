@@ -22,7 +22,7 @@ export default function Experience() {
     <section id="experience" style={{padding:`${py} ${px}`,borderTop:'1px solid var(--light)'}}>
       <div style={{display:'grid',gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',gap: isMobile ? '20px' : '80px',alignItems:'end',marginBottom: isMobile ? '40px' : '80px'}}>
         <div ref={ref1}>
-          <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent)',display:'flex',alignItems:'center',gap:'12px',marginBottom:'16px'}}>
+          <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent-strong)',display:'flex',alignItems:'center',gap:'12px',marginBottom:'16px'}}>
             <span style={{width:'24px',height:'1px',background:'var(--accent)',display:'block'}}/>Work History
           </div>
           <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(40px,7vw,76px)',lineHeight:.9,letterSpacing:'-.01em'}}>

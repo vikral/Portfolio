@@ -105,7 +105,7 @@ export default function Skills() {
             <TechIcon type={icon} color={color} />
             <div>
               <div style={{fontFamily:"'Syne',sans-serif",fontSize: isMobile ? '13px' : '14px',fontWeight:600,color:'var(--cream)'}}>{name}</div>
-              <div style={{fontSize:'11px',color:'#555',marginTop:'3px'}}>{sub}</div>
+              <div style={{fontSize:'11px',color:'#A0A0A0',marginTop:'3px'}}>{sub}</div>
             </div>
           </div>
         ))}

@@ -1,41 +1,43 @@
-import React, { Suspense, lazy } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import React from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
-import Preloader from './components/Preloader.jsx'
-import SocialFloat from './components/SocialFloat.jsx'
-import MobileNav from './components/MobileNav.jsx'
-import { usePageMeta } from './hooks/usePageMeta.js'
+import AppShell from './AppShell.jsx'
 
-const App = lazy(() => import('./App.jsx'))
-const BlogList = lazy(() => import('./pages/BlogList.jsx'))
-const BlogDetail = lazy(() => import('./pages/BlogDetail.jsx'))
-const KnowMe = lazy(() => import('./pages/KnowMe.jsx'))
-
-ReactDOM.createRoot(document.getElementById('root')).render(
+const rootElement = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <BrowserRouter>
-      <Preloader />
-      <Suspense fallback={<main aria-label="Loading page" style={{ minHeight: '100vh', background: 'var(--cream)' }} />}>
-        <Routes>
-          <Route path="/" element={<App />} />
-          <Route path="/blog" element={<BlogList />} />
-          <Route path="/blog/:id" element={<BlogDetail />} />
-          <Route path="/know-me" element={<KnowMe />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-      <SocialFloat />
-      <MobileNav />
+      <AppShell />
     </BrowserRouter>
   </React.StrictMode>
 )
 
-function NotFound() {
-  const location = useLocation()
-  usePageMeta({ title: 'Page Not Found', description: 'The requested page could not be found.', path: location.pathname, noindex: true })
-  return <main style={{ minHeight: '100vh', display: 'grid', placeContent: 'center', textAlign: 'center', gap: '12px', background: 'var(--cream)', color: 'var(--ink)' }}>
-    <h1>Page not found</h1>
-    <a href="/" style={{ color: 'var(--accent)' }}>Return to the homepage</a>
-  </main>
+function normalizePath(path) {
+  return path.length > 1 ? path.replace(/\/+$/, '') : path
+}
+
+function getRouteModule(path) {
+  if (path === '/') return () => import('./App.jsx')
+  if (path === '/blog') return () => import('./pages/BlogList.jsx')
+  if (path === '/know-me') return () => import('./pages/KnowMe.jsx')
+  if (/^\/blog\/[^/]+$/.test(path)) return () => import('./pages/BlogDetail.jsx')
+  return null
+}
+
+const currentPath = normalizePath(window.location.pathname)
+const prerenderedPath = rootElement.dataset.prerenderedRoute
+
+if (rootElement.hasChildNodes() && prerenderedPath === currentPath) {
+  const loadRoute = getRouteModule(currentPath)
+  if (loadRoute) {
+    loadRoute().then(
+      () => hydrateRoot(rootElement, app),
+      (error) => console.error(`Unable to load prerendered route "${currentPath}".`, error)
+    )
+  } else {
+    createRoot(rootElement).render(app)
+  }
+} else {
+  createRoot(rootElement).render(app)
 }
