@@ -45,7 +45,7 @@ export default function Nav() {
             <li><RouteNavLink to="/know-me">Know Me</RouteNavLink></li>
             <li><NavLink href="#contact">Contact</NavLink></li>
             <li>
-              <Link to="/blog" style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color:'#fff',background:'var(--accent)',padding:'7px 16px',borderRadius:'100px',textDecoration:'none'}}>
+              <Link to="/blog" style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color:'#fff',background:'var(--accent-strong)',padding:'7px 16px',borderRadius:'100px',textDecoration:'none'}}>
                 Blogs
               </Link>
             </li>
@@ -57,7 +57,7 @@ export default function Nav() {
             <span style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',background:'var(--ink)',color:'#fff',padding:'6px 14px',borderRadius:'100px'}}>Available for Work</span>
           )}
           {isCompact && (
-            <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.08em',textTransform:'uppercase',background:'var(--accent)',color:'#fff',padding:'5px 10px',borderRadius:'100px'}}>Available</span>
+            <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.08em',textTransform:'uppercase',background:'var(--accent-strong)',color:'#fff',padding:'5px 10px',borderRadius:'100px'}}>Available</span>
           )}
           <button onClick={toggle} aria-label="Toggle menu" aria-expanded={open} aria-controls="primary-navigation-drawer" style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:'5px',width:'36px',height:'36px',cursor:'pointer',background:'none',border:'none',padding:'4px',zIndex:200}}>
             <span style={{display:'block',width:'100%',height:'1.5px',background:'var(--ink)',transition:'transform .3s, opacity .3s',transform:open?'translateY(6.5px) rotate(45deg)':'none'}}/>

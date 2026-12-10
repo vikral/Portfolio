@@ -138,7 +138,7 @@ export default function Contact() {
               ['Status',   '● Available for Work', 'var(--accent)'],
             ].map(([label, val, color], i) => (
               <div key={i} style={{ display:'flex', alignItems:'flex-start', gap:'16px' }}>
-                <span style={{ fontFamily:"'Syne',sans-serif", fontSize:'10px', fontWeight:700, letterSpacing:'.2em', textTransform:'uppercase', color:'#555', width:'80px', flexShrink:0, paddingTop:'2px' }}>{label}</span>
+                <span style={{ fontFamily:"'Syne',sans-serif", fontSize:'10px', fontWeight:700, letterSpacing:'.2em', textTransform:'uppercase', color:'#A0A0A0', width:'80px', flexShrink:0, paddingTop:'2px' }}>{label}</span>
                 <span style={{ fontSize:'14px', color: color || '#888' }}>{val}</span>
               </div>
             ))}
@@ -214,7 +214,7 @@ export default function Contact() {
             disabled={loading || sent}
             style={{
               display: 'flex', alignItems:'center', justifyContent:'center', gap:'14px',
-              background: sent ? '#2A7A2A' : loading ? '#444' : 'var(--accent)',
+              background: sent ? '#2A7A2A' : loading ? '#444' : 'var(--accent-strong)',
               color: '#fff',
               fontFamily: "'Syne',sans-serif", fontSize:'12px', fontWeight:700,
               letterSpacing: '.15em', textTransform:'uppercase',

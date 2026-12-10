@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { SITE, absoluteUrl } from '../seo/siteConfig'
+import { SITE } from '../seo/siteConfig'
+import { resolvePageMeta } from '../seo/pageMetadata.js'
 
 const JSON_LD_ID = 'page-jsonld'
 
@@ -67,41 +68,31 @@ export function usePageMeta({
   const jsonLdKey = jsonLd ? JSON.stringify(jsonLd) : ''
 
   useEffect(() => {
-    const fullTitle = !title
-      ? SITE.title
-      : title === SITE.title || title.includes('—') || title.includes('|')
-        ? title
-        : SITE.titleTemplate(title)
+    const meta = resolvePageMeta({ title, description, path, image, imageAlt, type, noindex })
 
-    const desc = description || SITE.description
-    const url = absoluteUrl(path)
-    const img = image || SITE.ogImage
-    const alt = imageAlt || SITE.ogImageAlt
-    const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    document.title = meta.title
 
-    document.title = fullTitle
-
-    upsertMeta('name', 'description', desc)
-    upsertMeta('name', 'robots', robots)
+    upsertMeta('name', 'description', meta.description)
+    upsertMeta('name', 'robots', meta.robots)
     upsertMeta('name', 'author', SITE.author)
-    upsertLink('canonical', url)
+    upsertLink('canonical', meta.url)
 
     // Open Graph
-    upsertMeta('property', 'og:title', fullTitle)
-    upsertMeta('property', 'og:description', desc)
-    upsertMeta('property', 'og:url', url)
-    upsertMeta('property', 'og:type', type)
-    upsertMeta('property', 'og:image', img)
-    upsertMeta('property', 'og:image:alt', alt)
+    upsertMeta('property', 'og:title', meta.title)
+    upsertMeta('property', 'og:description', meta.description)
+    upsertMeta('property', 'og:url', meta.url)
+    upsertMeta('property', 'og:type', meta.type)
+    upsertMeta('property', 'og:image', meta.image)
+    upsertMeta('property', 'og:image:alt', meta.imageAlt)
     upsertMeta('property', 'og:site_name', SITE.name)
     upsertMeta('property', 'og:locale', SITE.locale)
 
     // Twitter
     upsertMeta('name', 'twitter:card', 'summary_large_image')
-    upsertMeta('name', 'twitter:title', fullTitle)
-    upsertMeta('name', 'twitter:description', desc)
-    upsertMeta('name', 'twitter:image', img)
-    upsertMeta('name', 'twitter:image:alt', alt)
+    upsertMeta('name', 'twitter:title', meta.title)
+    upsertMeta('name', 'twitter:description', meta.description)
+    upsertMeta('name', 'twitter:image', meta.image)
+    upsertMeta('name', 'twitter:image:alt', meta.imageAlt)
 
     setJsonLd(jsonLd)
 

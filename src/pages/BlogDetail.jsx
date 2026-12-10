@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom'
 import { blogs } from '../data/blogs.js'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { SITE, absoluteUrl } from '../seo/siteConfig.js'
+import { SITE } from '../seo/siteConfig.js'
+import { createBlogDetailMeta } from '../seo/pageMetadata.js'
 import { copyTextToClipboard } from '../utils/clipboard.js'
 import ScrollProgress from '../components/ScrollProgress.jsx'
 import Footer from '../components/Footer.jsx'
@@ -170,51 +171,7 @@ export default function BlogDetail() {
     const headingId = text.toLowerCase().replace(/\s+/g, '-')
     return `<h2 id="${headingId}">${text}</h2>`
   }) || '', [blog])
-  const pageMeta = useMemo(() => (
-    blog
-      ? {
-          title: blog.title,
-          description: blog.excerpt,
-          path: `/blog/${blog.id}`,
-          type: 'article',
-          image: blog.cover || undefined,
-          imageAlt: blog.cover ? blog.title : undefined,
-          jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: blog.title,
-            description: blog.excerpt,
-            datePublished: new Date(blog.date).toISOString().slice(0, 10),
-            dateModified: new Date(blog.date).toISOString().slice(0, 10),
-            author: {
-              '@type': 'Person',
-              name: SITE.author,
-              url: absoluteUrl('/'),
-            },
-            publisher: {
-              '@type': 'Person',
-              name: SITE.author,
-              url: absoluteUrl('/'),
-            },
-            mainEntityOfPage: {
-              '@type': 'WebPage',
-              '@id': absoluteUrl(`/blog/${blog.id}`),
-            },
-            image: blog.cover || SITE.ogImage,
-            articleSection: blog.category,
-            keywords: [blog.category, 'web development', SITE.author].join(', '),
-            inLanguage: 'en',
-            url: absoluteUrl(`/blog/${blog.id}`),
-          },
-        }
-      : {
-          title: 'Post Not Found',
-          description: 'The requested blog post could not be found.',
-          path: `/blog/${id || ''}`,
-          noindex: true,
-          jsonLd: null,
-        }
-  ), [blog, id])
+  const pageMeta = useMemo(() => createBlogDetailMeta(blog, id), [blog, id])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -276,7 +233,7 @@ export default function BlogDetail() {
             {blog.title}
           </span>
         )}
-        <Link to="/#contact" style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',background:'var(--accent)',color:'#fff',padding:'6px 14px',borderRadius:'100px',textDecoration:'none'}}>
+        <Link to="/#contact" style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',background:'var(--accent-strong)',color:'#fff',padding:'6px 14px',borderRadius:'100px',textDecoration:'none'}}>
           Hire Me
         </Link>
       </nav>
@@ -295,9 +252,9 @@ export default function BlogDetail() {
           <div style={{position:'relative',zIndex:1,maxWidth:'800px'}}>
             <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'20px',flexWrap:'wrap'}}>
               <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'4px 12px',borderRadius:'2px'}}>{blog.category}</span>
-              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>{blog.date}</span>
-              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#666'}}>By {SITE.author}</span>
-              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#555'}}>· {blog.readTime}</span>
+              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#A0A0A0'}}>{blog.date}</span>
+              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#A0A0A0'}}>By {SITE.author}</span>
+              <span style={{fontFamily:"'Syne',sans-serif",fontSize:'12px',color:'#A0A0A0'}}>· {blog.readTime}</span>
             </div>
             <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(32px,5.5vw,72px)',lineHeight:.95,letterSpacing:'-.01em',color:'var(--cream)',marginBottom:'20px'}}>
               {blog.title}

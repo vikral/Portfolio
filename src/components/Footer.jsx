@@ -24,7 +24,7 @@ export default function Footer() {
           <ul style={{display:'flex',gap: isMobile ? '12px' : '28px',listStyle:'none',alignItems:'center',flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end'}}>
             {[['/#','Home'],['/know-me','Know Me'],['/#about','About'],['/#work','Projects'],['/#services','Services'],['/#contact','Contact']].map(([href,label]) => (
               <li key={label}>
-                <a href={href} style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:600,letterSpacing:'.15em',textTransform:'uppercase',color:'#555',textDecoration:'none'}}>{label}</a>
+                <a href={href} style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:600,letterSpacing:'.15em',textTransform:'uppercase',color:'#A0A0A0',textDecoration:'none'}}>{label}</a>
               </li>
             ))}
             <li>
@@ -33,12 +33,12 @@ export default function Footer() {
           </ul>
         )}
         <div style={{display:'flex',gap:'16px',justifyContent: isMobile ? 'center' : 'flex-end'}}>
-          <a href="https://www.linkedin.com/in/vikral/" target="_blank" rel="noopener noreferrer" style={{color:'#555',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>LinkedIn</a>
-          <a href="https://instagram.com/vikral_" target="_blank" rel="noopener noreferrer" style={{color:'#555',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>Instagram</a>
-          <a href="https://x.com/iamvikral" target="_blank" rel="noopener noreferrer" style={{color:'#555',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>X</a>
+          <a href="https://www.linkedin.com/in/vikral/" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>LinkedIn</a>
+          <a href="https://instagram.com/vikral_" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>Instagram</a>
+          <a href="https://x.com/iamvikral" target="_blank" rel="noopener noreferrer" style={{color:'#A0A0A0',textDecoration:'none',fontSize:'10px',fontFamily:"'Syne',sans-serif",letterSpacing:'.1em',textTransform:'uppercase'}}>X</a>
         </div>
       </div>
-      <div style={{fontSize:'12px',color:'#444'}}>© 2026 vikral. All rights reserved.</div>
+      <div style={{fontSize:'12px',color:'#999'}}>© 2026 vikral. All rights reserved.</div>
     </footer>
   )
 }

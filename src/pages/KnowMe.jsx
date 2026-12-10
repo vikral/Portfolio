@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { SITE, absoluteUrl } from '../seo/siteConfig.js'
+import { createKnowMeMeta } from '../seo/pageMetadata.js'
 import Footer from '../components/Footer.jsx'
 import bikeImage from '../assets/bikes.jpg'
 import booksImage from '../assets/books.jpg'
@@ -733,28 +733,7 @@ export default function KnowMe() {
 
   useEffect(() => { window.scrollTo(0,0) }, [])
 
-  usePageMeta({
-    title: 'Know Me — Beyond the Resume',
-    description:
-      'Get to know Shubham Kumar beyond the portfolio — hobbies, books, films, values, and the person behind the code.',
-    path: '/know-me',
-    type: 'profile',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
-      name: 'Know Me — Shubham Kumar',
-      description:
-        'Personal side of Software Engineer Shubham Kumar — interests, books, films, and values.',
-      url: absoluteUrl('/'),
-      mainEntity: {
-        '@type': 'Person',
-        name: SITE.author,
-        alternateName: 'Shubham Vikral',
-        url: absoluteUrl('/'),
-        jobTitle: 'Software Engineer & WordPress Developer',
-      },
-    },
-  })
+  usePageMeta(createKnowMeMeta())
 
   const hobbies = ['Riding Bikes','Long Drives','Exploring Noida','Hindi Literature','Cinema','Code at Night','Chai Runs','Hill Riding']
 

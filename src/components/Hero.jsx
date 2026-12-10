@@ -27,7 +27,7 @@ export default function Hero() {
 
       {/* Left / main content */}
       <div ref={ref1} style={{position:'relative',zIndex:1,paddingTop: isMobile ? '100px' : '80px', paddingBottom: isMobile ? '60px' : '0'}}>
-        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent)',marginBottom:'20px',display:'flex',alignItems:'center',gap:'12px'}}>
+        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.25em',textTransform:'uppercase',color:'var(--accent-strong)',marginBottom:'20px',display:'flex',alignItems:'center',gap:'12px'}}>
           <span style={{display:'block',width:'32px',height:'1px',background:'var(--accent)'}}/>
           Hey, I'm
         </div>
@@ -35,7 +35,7 @@ export default function Hero() {
           Shubham
           <span style={{color:'var(--accent)',display:'block',fontFamily:"'DM Serif Display',serif",fontStyle:'italic',fontSize: isMobile ? 'clamp(52px,13vw,80px)' : 'clamp(60px,8vw,110px)'}}>Choudhary</span>
         </h1>
-        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'13px',fontWeight:600,letterSpacing:'.2em',textTransform:'uppercase',color:'var(--warm)',marginBottom:'20px'}}>Software Engineer</div>
+        <div style={{fontFamily:"'Syne',sans-serif",fontSize:'13px',fontWeight:600,letterSpacing:'.2em',textTransform:'uppercase',color:'var(--warm-strong)',marginBottom:'20px'}}>Software Engineer</div>
         <p style={{fontSize:'15px',fontWeight:300,color:'var(--mid)',maxWidth: isMobile ? '100%' : '420px',margin:'0 0 32px',lineHeight:1.8}}>
           5+ years of experience delivering scalable WordPress, WooCommerce, Drupal, and Angular solutions with clean code, CMS architecture, performance optimization, SEO, and accessibility in mind.
         </p>

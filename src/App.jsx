@@ -30,20 +30,22 @@ export default function App() {
   return (
     <>
       <Nav />
-      <Hero />
-      <Marquee />
-      <About />
-      <Skills />
-      <Experience />
-      <Work />
-      <MoreProjects />
-      <Services />
-      <Why />
-      <Process />
-      <Testimonials />
-      <BlogPreview />
-      <Contact />
-      <CTA />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Skills />
+        <Experience />
+        <Work />
+        <MoreProjects />
+        <Services />
+        <Why />
+        <Process />
+        <Testimonials />
+        <BlogPreview />
+        <Contact />
+        <CTA />
+      </main>
       <Footer />
     </>
   )

@@ -65,16 +65,16 @@ function PreviewCard({ blog }) {
       <div style={{position:'absolute',bottom:0,left:0,right:0,height:'2px',background:catColor,transform:hover?'scaleX(1)':'scaleX(0)',transformOrigin:'left',transition:'transform .3s'}}/>
       <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'16px',flexWrap:'wrap'}}>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'3px 10px'}}>{blog.category}</span>
-        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#555'}}>{blog.date}</span>
-        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#777'}}>By {SITE.author}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#A0A0A0'}}>{blog.date}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'#A0A0A0'}}>By {SITE.author}</span>
       </div>
       <h3 style={{fontFamily:"'Syne',sans-serif",fontSize: isMobile?'15px':'17px',fontWeight:800,color:'var(--cream)',marginBottom:'10px',lineHeight:1.3,transition:'color .3s'}}>
         {blog.title}
       </h3>
-      <p style={{fontSize:'13px',color:'#666',lineHeight:1.7,fontWeight:300,marginBottom:'24px'}}>
+      <p style={{fontSize:'13px',color:'#A0A0A0',lineHeight:1.7,fontWeight:300,marginBottom:'24px'}}>
         {blog.excerpt}
       </p>
-      <Link to={`/blog/${blog.id}`} style={{
+      <Link to={`/blog/${blog.id}`} aria-label={`Read article: ${blog.title}`} style={{
         display:'inline-flex',alignItems:'center',gap:'8px',
         fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,
         letterSpacing:'.15em',textTransform:'uppercase',color:catColor,

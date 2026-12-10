@@ -4,7 +4,8 @@ import { blogIndex as blogs } from 'virtual:blog-index'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { useFadeIn } from '../hooks/useFadeIn.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { SITE, absoluteUrl } from '../seo/siteConfig.js'
+import { SITE } from '../seo/siteConfig.js'
+import { createBlogListMeta } from '../seo/pageMetadata.js'
 import Footer from '../components/Footer.jsx'
 
 const CATEGORY_COLORS = {
@@ -25,36 +26,7 @@ const CATEGORY_COLORS = {
 const ALL = 'All'
 const SORTED_BLOGS = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date))
 const CATEGORIES = [ALL, ...Array.from(new Set(blogs.map((blog) => blog.category))).sort((a, b) => a.localeCompare(b))]
-const BLOG_LIST_META = {
-  title: 'Blog — Web Development, WordPress & Engineering Notes',
-  description:
-    'Articles on WordPress, Angular, PHP, WooCommerce, performance, accessibility, and modern web development by Software Engineer Shubham Kumar.',
-  path: '/blog',
-  type: 'website',
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    '@id': absoluteUrl('/blog'),
-    name: 'Vikral Blog',
-    description:
-      'Web development articles on WordPress, Angular, PHP, performance, and engineering best practices.',
-    url: absoluteUrl('/blog'),
-    inLanguage: 'en',
-    author: {
-      '@type': 'Person',
-      name: SITE.author,
-      url: absoluteUrl('/'),
-    },
-    blogPost: blogs.map((blog) => ({
-      '@type': 'BlogPosting',
-      headline: blog.title,
-      description: blog.excerpt,
-      datePublished: new Date(blog.date).toISOString().slice(0, 10),
-      url: absoluteUrl(`/blog/${blog.id}`),
-      author: { '@type': 'Person', name: SITE.author },
-    })),
-  },
-}
+const BLOG_LIST_META = createBlogListMeta(blogs)
 
 export default function BlogList() {
   const { isMobile, isTablet } = useResponsive()
@@ -94,7 +66,7 @@ export default function BlogList() {
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.2em',textTransform:'uppercase',color:'var(--mid)'}}>
           Blog
         </span>
-        <Link to="/#contact" style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',background:'var(--accent)',color:'#fff',padding:'6px 14px',borderRadius:'100px',textDecoration:'none'}}>
+        <Link to="/#contact" style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.1em',textTransform:'uppercase',background:'var(--accent-strong)',color:'#fff',padding:'6px 14px',borderRadius:'100px',textDecoration:'none'}}>
           Hire Me
         </Link>
       </nav>
@@ -141,8 +113,8 @@ export default function BlogList() {
               <button key={cat} onClick={() => setActive(cat)} style={{
                 fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,
                 letterSpacing:'.15em',textTransform:'uppercase',
-                border:`1px solid ${active === cat ? 'var(--accent)' : 'var(--light)'}`,
-                background: active === cat ? 'var(--accent)' : 'transparent',
+                border:`1px solid ${active === cat ? 'var(--accent-strong)' : 'var(--light)'}`,
+                background: active === cat ? 'var(--accent-strong)' : 'transparent',
                 color: active === cat ? '#fff' : 'var(--mid)',
                 padding:'6px 14px',borderRadius:'100px',cursor:'pointer',
                 transition:'all .2s',
@@ -232,18 +204,18 @@ function BlogCard({ blog, index }) {
       {/* Meta */}
       <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'12px',flexWrap:'wrap'}}>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',background:catColor,color:'#fff',padding:'3px 10px',borderRadius:'2px'}}>{blog.category}</span>
-        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>{blog.date}</span>
-        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#777':'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>By {SITE.author}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>{blog.date}</span>
+        <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color:'var(--mid)',letterSpacing:'.05em',transition:'color .35s'}}>By {SITE.author}</span>
         <span style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',color: hover?'#666':'var(--light)',transition:'color .35s'}}>· {blog.readTime}</span>
       </div>
 
       <h2 style={{fontFamily:"'Syne',sans-serif",fontSize: isMobile?'16px':'18px',fontWeight:800,color: hover?'var(--cream)':'var(--ink)',marginBottom:'10px',lineHeight:1.3,transition:'color .35s'}}>
         {blog.title}
       </h2>
-      <p style={{fontSize:'13px',color: hover?'#aaa':'var(--mid)',lineHeight:1.7,fontWeight:300,transition:'color .35s'}}>
+      <p style={{fontSize:'13px',color:'var(--mid)',lineHeight:1.7,fontWeight:300,transition:'color .35s'}}>
         {blog.excerpt}
       </p>
-      <div style={{marginTop:'20px',fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color: hover?'var(--warm)':'var(--accent)',display:'flex',alignItems:'center',gap:'6px',transition:'color .35s'}}>
+      <div style={{marginTop:'20px',fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color: hover?'var(--warm-strong)':'var(--accent-strong)',display:'flex',alignItems:'center',gap:'6px',transition:'color .35s'}}>
         Read Article <span style={{transition:'transform .3s',transform:hover?'translateX(4px)':'none',display:'inline-block'}}>→</span>
       </div>
     </Link>

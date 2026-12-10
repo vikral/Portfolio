@@ -29,7 +29,7 @@ export default function Work() {
           </h2>
         </div>
         <div style={{display:'flex',alignItems:'flex-end',justifyContent:'space-between',gap:'24px',maxWidth:isMobile?'none':'300px'}}>
-          <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:'13px',fontWeight:300,lineHeight:1.75,color:'#777',maxWidth:'220px'}}>A selection of products and tools built to solve real problems.</p>
+          <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:'13px',fontWeight:300,lineHeight:1.75,color:'#A0A0A0',maxWidth:'220px'}}>A selection of products and tools built to solve real problems.</p>
           <a href="#more-projects" aria-label="Explore more projects" style={{width:'52px',height:'52px',flexShrink:0,border:'1px solid #34312c',borderRadius:'50%',color:'var(--cream)',textDecoration:'none',display:'grid',placeItems:'center',fontSize:'20px',transition:'background .25s,color .25s'}} onMouseEnter={e=>{e.currentTarget.style.background='var(--accent)';e.currentTarget.style.color='#fff'}} onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.color='var(--cream)'}}>↗</a>
         </div>
       </div>
@@ -54,7 +54,7 @@ function ContactWorkCard({isMobile,delay}) {
       <div style={{position:'relative'}}>
         <h3 style={{fontFamily:"'Bebas Neue',sans-serif",fontWeight:400,fontSize:isMobile?'clamp(30px,8vw,46px)':'clamp(34px,4vw,54px)',letterSpacing:'-.015em',color:'var(--cream)',lineHeight:'.95',marginBottom:'10px'}}>Have a project<br/><em style={{fontFamily:"'DM Serif Display',serif",fontWeight:400,color:'var(--accent)'}}>in mind?</em></h3>
         <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:'13px',fontWeight:300,lineHeight:1.7,color:'#aaa',marginBottom:'20px'}}>Get in touch to see more work and talk about what we can build together.</p>
-        <a href="#contact" style={{display:'inline-flex',alignItems:'center',gap:'12px',padding:'12px 16px',background:'var(--accent)',color:'#fff',fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',textDecoration:'none'}}>Contact me <span aria-hidden="true">↗</span></a>
+        <a href="#contact" style={{display:'inline-flex',alignItems:'center',gap:'12px',padding:'12px 16px',background:'var(--accent-strong)',color:'#fff',fontFamily:"'Syne',sans-serif",fontSize:'9px',fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',textDecoration:'none'}}>Contact me <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   )
