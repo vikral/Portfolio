@@ -1,8 +1,9 @@
 import React from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { blogs } from '../data/blogs.js'
+import { absoluteUrl } from '../seo/siteConfig.js'
 import BlogDetail from './BlogDetail.jsx'
 
 function renderBlog(id, width = 1200) {
@@ -17,6 +18,24 @@ function renderBlog(id, width = 1200) {
 }
 
 describe('blog detail routes', () => {
+  it('shares the canonical article URL and copies it for Instagram', async () => {
+    const blog = blogs[0]
+    const url = absoluteUrl(`/blog/${blog.id}`)
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    renderBlog(blog.id, 390)
+
+    const x = new URL(screen.getByRole('link', { name: 'Share on X' }).href)
+    const linkedIn = new URL(screen.getByRole('link', { name: 'Share on LinkedIn' }).href)
+    expect(x.searchParams.get('text')).toBe(blog.title)
+    expect(x.searchParams.get('url')).toBe(url)
+    expect(linkedIn.searchParams.get('url')).toBe(url)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link for Instagram' }))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link sticker'))
+    expect(writeText).toHaveBeenCalledWith(url)
+  })
+
   it('renders article content, author, and a table of contents for a valid slug', () => {
     const blog = blogs.find((entry) => entry.content.includes('<h2>'))
     renderBlog(blog.id)

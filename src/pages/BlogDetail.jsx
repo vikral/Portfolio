@@ -3,10 +3,11 @@ import { useParams, Link } from 'react-router-dom'
 import { blogs } from '../data/blogs.js'
 import { useResponsive } from '../hooks/useResponsive.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { SITE } from '../seo/siteConfig.js'
+import { SITE, absoluteUrl } from '../seo/siteConfig.js'
 import { createBlogDetailMeta } from '../seo/pageMetadata.js'
 import { copyTextToClipboard } from '../utils/clipboard.js'
 import ScrollProgress from '../components/ScrollProgress.jsx'
+import BlogShare from '../components/BlogShare.jsx'
 import Footer from '../components/Footer.jsx'
 
 const CATEGORY_COLORS = {
@@ -317,6 +318,7 @@ export default function BlogDetail() {
               className="blog-content"
               dangerouslySetInnerHTML={{ __html: articleHtml }}
             />
+            <BlogShare key={blog.id} title={blog.title} url={absoluteUrl(pageMeta.path)} />
           </div>
 
           {/* Mobile TOC FAB & Overlay */}

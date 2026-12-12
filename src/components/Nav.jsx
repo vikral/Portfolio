@@ -68,7 +68,7 @@ export default function Nav() {
       </nav>
 
       {/* Mobile Drawer */}
-      <div id="primary-navigation-drawer" aria-hidden={!open} style={{
+      <div id="primary-navigation-drawer" aria-hidden={!open} inert={open ? undefined : ''} style={{
         display:'flex',position:'fixed',inset:0,background:'var(--cream)',zIndex:150,
         flexDirection:'column',alignItems:'center',justifyContent:'center',
         opacity:open?1:0,pointerEvents:open?'all':'none',transition:'opacity .3s',

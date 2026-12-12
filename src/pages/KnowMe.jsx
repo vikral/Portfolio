@@ -7,6 +7,13 @@ import Footer from '../components/Footer.jsx'
 import bikeImage from '../assets/bikes.jpg'
 import booksImage from '../assets/books.jpg'
 
+const outlinedLinkStyle = {
+  display:'inline-flex',alignItems:'center',padding:'12px 24px',
+  border:'1px solid var(--cream)',borderRadius:'2px',color:'var(--cream)',
+  fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,
+  letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none'
+}
+
 /* ── Scroll progress ── */
 function ScrollProgress() {
   const progressRef = useRef(null)
@@ -606,122 +613,6 @@ function MovieCard({ film, delay }) {
   )
 }
 
-/* ── Two Truths and a Lie Game ── */
-function TwoTruthsLie() {
-  const [selected, setSelected] = useState(null)
-  const [revealed, setRevealed] = useState(false)
-  const { isMobile } = useResponsive()
-
-  const options = [
-    { text: "I once spent 48 hours straight debugging a WordPress plugin for a client in the US.", isLie: false },
-    { text: "I can ride a bike from Noida to the hills in a single stretch without stopping for more than an hour.", isLie: false },
-    { text: "I prefer coffee over chai for my midnight coding sessions.", isLie: true },
-  ]
-
-  const handleChoice = (idx) => {
-    if (revealed) return
-    setSelected(idx)
-    setRevealed(true)
-  }
-
-  return (
-    <div style={{
-      padding: isMobile ? '64px 20px' : '100px 64px',
-      background: 'var(--cream)',
-      borderTop: '1px solid var(--light)',
-      borderBottom: '1px solid var(--light)',
-      textAlign: 'center'
-    }}>
-      <div style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,letterSpacing:'.3em',textTransform:'uppercase',color:'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',gap:'12px',marginBottom:'20px'}}>
-        <span style={{width:'24px',height:'1px',background:'var(--accent)',display:'block'}}/>
-        Interactive Challenge
-      </div>
-      <h2 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(44px,6vw,80px)',lineHeight:.9,letterSpacing:'-.01em',color:'var(--ink)',marginBottom:'12px'}}>
-        Two Truths <em style={{fontFamily:"'DM Serif Display',serif",fontStyle:'italic',color:'var(--accent)'}}>& One Lie</em>
-      </h2>
-      <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:'14px',color:'var(--mid)',marginBottom:'40px',maxWidth:'500px',marginInline:'auto'}}>
-        Three statements. Two are absolute facts. One is a complete fabrication. Can you spot the lie?
-      </p>
-
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)',
-        gap: '20px',
-        maxWidth: '1100px',
-        margin: '0 auto'
-      }}>
-        {options.map((opt, i) => (
-          <button
-            type="button"
-            key={i}
-            aria-pressed={selected === i}
-            onClick={() => handleChoice(i)}
-            style={{
-              padding: '32px 24px',
-              background: revealed
-                ? (opt.isLie ? 'var(--accent)' : 'var(--ink)')
-                : 'var(--ink)',
-              color: revealed
-                ? (opt.isLie ? '#fff' : 'var(--cream)')
-                : 'var(--cream)',
-              border: '1px solid var(--light)',
-              borderRadius: '2px',
-              cursor: revealed ? 'default' : 'pointer',
-              transition: 'all .3s ease',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '15px',
-              lineHeight: 1.6,
-              fontWeight: 400,
-              position: 'relative',
-              boxShadow: selected === i ? '0 0 0 3px var(--accent)' : 'none'
-            }}
-          >
-            {opt.text}
-            {revealed && opt.isLie && (
-              <span style={{position:'absolute',top:'10px',right:'10px',fontSize:'12px',fontWeight:700,color:'#fff'}}>LIE!</span>
-            )}
-          </button>
-        ))}
-      </div>
-
-      {revealed && (
-        <FadeIn delay={200}>
-          <div style={{marginTop:'40px', display:'flex', flexDirection:'column', alignItems:'center', gap:'16px'}}>
-            <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:'16px',color:'var(--ink)',fontWeight:500}}>
-              {selected === 2
-                ? "Correct! You caught the lie. I'm a die-hard chai lover."
-                : "Nope! The lie was the coffee one. Chai is non-negotiable."}
-            </p>
-            <button
-              onClick={() => { setSelected(null); setRevealed(false); }}
-              style={{
-                background: 'transparent',
-                border: '1px solid var(--ink)',
-                color: 'var(--ink)',
-                fontFamily: "'Syne', sans-serif",
-                fontSize: '10px',
-                fontWeight: 700,
-                letterSpacing: '.15em',
-                textTransform: 'uppercase',
-                padding: '8px 20px',
-                cursor: 'pointer',
-                transition: 'all .2s'
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'var(--ink)'; e.currentTarget.style.color = 'var(--cream)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--ink)'; }}
-            >
-              Play Again
-            </button>
-          </div>
-        </FadeIn>
-      )}
-    </div>
-  )
-}
 
 /* ════════════════════════════════════
    MAIN PAGE
@@ -900,12 +791,7 @@ export default function KnowMe() {
                   href="/Shubham_Kumar_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display:'inline-flex',alignItems:'center',padding:'12px 24px',
-                    border:'1px solid var(--cream)',borderRadius:'2px',color:'var(--cream)',
-                    fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:700,
-                    letterSpacing:'.15em',textTransform:'uppercase',textDecoration:'none'
-                  }}
+                  style={outlinedLinkStyle}
                 >
                   View My Resume ↗
                 </a>
@@ -1023,12 +909,6 @@ export default function KnowMe() {
           <p style={{fontFamily:"'Syne',sans-serif",fontSize:'10px',fontWeight:700,letterSpacing:'.15em',textTransform:'uppercase',color:'var(--mid)',textAlign:'center',marginTop:'16px'}}>Tap any card for my take on it</p>
         </section>
 
-        {/* ══ GAME — ink ══ */}
-        <div style={{background:'var(--ink)',color:'var(--cream)',borderTop:'1px solid #1a1a1a',borderBottom:'1px solid #1a1a1a'}}>
-          <TwoTruthsLie />
-        </div>
-
-        {/* ══ CTA — cream ══ */}
 
         {/* ══ CTA — cream ══ */}
         <section style={{background:'var(--cream)',padding:isMobile?'80px 20px':'120px 64px',borderTop:'1px solid var(--light)',textAlign:'center',position:'relative',overflow:'hidden'}}>
