@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Nav          from './components/Nav.jsx'
 import Hero         from './components/Hero.jsx'
 import Marquee      from './components/Marquee.jsx'
@@ -19,6 +20,17 @@ import { usePageMeta } from './hooks/usePageMeta.js'
 import { SITE, homeJsonLd } from './seo/siteConfig.js'
 
 export default function App() {
+  const { hash, key } = useLocation()
+
+  useEffect(() => {
+    if (!hash) return undefined
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash, key])
+
   usePageMeta({
     title: SITE.title,
     description: SITE.description,
@@ -30,7 +42,7 @@ export default function App() {
   return (
     <>
       <Nav />
-      <main>
+      <main className="portfolio-home">
         <Hero />
         <Marquee />
         <About />

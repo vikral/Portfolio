@@ -24,7 +24,7 @@ export default function Footer() {
           <ul style={{display:'flex',gap: isMobile ? '12px' : '28px',listStyle:'none',alignItems:'center',flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end'}}>
             {[['/#','Home'],['/know-me','Know Me'],['/#about','About'],['/#work','Projects'],['/#services','Services'],['/#contact','Contact']].map(([href,label]) => (
               <li key={label}>
-                <a href={href} style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:600,letterSpacing:'.15em',textTransform:'uppercase',color:'#A0A0A0',textDecoration:'none'}}>{label}</a>
+                <Link to={href} reloadDocument={label === 'Home'} style={{fontFamily:"'Syne',sans-serif",fontSize:'11px',fontWeight:600,letterSpacing:'.15em',textTransform:'uppercase',color:'#A0A0A0',textDecoration:'none'}}>{label}</Link>
               </li>
             ))}
             <li>

@@ -13,6 +13,8 @@
 
 html { scroll-behavior: smooth; }
 
+.portfolio-home [id] { scroll-margin-top: 88px; }
+
 body {
   background: var(--cream);
   color: var(--ink);
