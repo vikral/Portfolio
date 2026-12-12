@@ -3,12 +3,12 @@ import { useFadeIn } from '../hooks/useFadeIn'
 import { useResponsive } from '../hooks/useResponsive'
 
 const cards = [
-  { num:'01', title:"Author's Website", desc:"Showcase site for Author Rashmi Trivedi — six Amazon best-selling books.", tech:['WordPress','Elementor','Custom Theme','Bootstrap'] },
+  { num:'01', title:'Langly Plugin', desc:'A WordPress plugin that adds a customizable Google Translate dropdown.', tech:['PHP','JavaScript','WP Hooks','API'] },
   { num:'02', title:'Deeproserves', desc:"Professional site for award-winning Life Coach Deepak Sharma — NLP Practitioner, Hypnotherapist.", tech:['WooCommerce','Custom Theme','Elementor','WpForms'] },
   { num:'03', title:'Shubhamshukla.co', desc:"A simple, clean blogging website with minimal design. Admin can add and edit posts through WordPress.", tech:['WordPress','Gutenberg','CSS Grid'] },
   { num:'04', title:'LitGleam', desc:"Monthly literary magazine focused on Literature & Lifestyle — an imprint of BlueRose Publishers.", tech:['WordPress','Elementor','Custom Theme','Bootstrap'] },
   { num:'05', title:'Club Living', desc:"Exclusive lifestyle membership in Panama City for smart apartment communities.", tech:['WordPress','PHP','Divi','Elementor','MySQL'] },
-  { num:'06', title:'One Page Portfolio', desc:"One-page design featuring a portfolio with light and dark modes and minimal aesthetics.", tech:['HTML','CSS','JavaScript'] },
+  { num:'06', title:'Vikooke Consent', desc:'A cookie consent plugin I built for WordPress. It adds a consent banner and a compact button visitors can use to see which cookies the site uses. Designed to support GDPR consent workflows. WordPress.org approval is pending.', tech:['WordPress Plugin','Cookie Consent'] },
 ]
 
 export default function MoreProjects() {

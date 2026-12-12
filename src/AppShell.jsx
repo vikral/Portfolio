@@ -4,12 +4,14 @@ import Preloader from './components/Preloader.jsx'
 import SocialFloat from './components/SocialFloat.jsx'
 import MobileNav from './components/MobileNav.jsx'
 import { usePageMeta } from './hooks/usePageMeta.js'
+import { caseStudies } from './data/caseStudy.js'
 
 const clientPages = {
   Home: lazy(() => import('./App.jsx')),
   BlogList: lazy(() => import('./pages/BlogList.jsx')),
   BlogDetail: lazy(() => import('./pages/BlogDetail.jsx')),
   KnowMe: lazy(() => import('./pages/KnowMe.jsx')),
+  CaseStudy: lazy(() => import('./pages/CaseStudy.jsx')),
 }
 
 export default function AppShell({
@@ -18,6 +20,7 @@ export default function AppShell({
   SocialFloat: SocialFloatComponent = SocialFloat,
   MobileNav: MobileNavComponent = MobileNav,
 }) {
+  const CaseStudyPage = pages.CaseStudy ?? clientPages.CaseStudy
   return (
     <>
       <PreloaderComponent />
@@ -27,6 +30,9 @@ export default function AppShell({
           <Route path="/blog" element={<pages.BlogList />} />
           <Route path="/blog/:id" element={<pages.BlogDetail />} />
           <Route path="/know-me" element={<pages.KnowMe />} />
+          {caseStudies.map((study) => (
+            <Route key={study.path} path={study.path} element={<CaseStudyPage study={study} />} />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

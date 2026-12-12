@@ -5,6 +5,7 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 import { blogs } from '../src/data/blogs.js'
+import { caseStudies } from '../src/data/caseStudy.js'
 import { resolvePageMeta, createBlogDetailMeta, createBlogListMeta, createKnowMeMeta } from '../src/seo/pageMetadata.js'
 import { SITE, homeJsonLd } from '../src/seo/siteConfig.js'
 
@@ -125,6 +126,8 @@ function getPageMeta(path) {
   }
   if (path === '/blog') return createBlogListMeta(blogs)
   if (path === '/know-me') return createKnowMeMeta()
+  const study = caseStudies.find((entry) => entry.path === path)
+  if (study) return study
   const blog = blogs.find((entry) => path === `/blog/${entry.id}`)
   if (!blog) throw new Error(`Cannot prerender unknown route: ${path}`)
   return createBlogDetailMeta(blog, blog.id)
@@ -154,6 +157,7 @@ Use the canonical pages below as the source of truth. Article pages are availabl
 - [Home](/): ${SITE.description}
 - [About](/know-me): Personal profile, interests, and experience.
 - [Blog](/blog): Searchable articles on web development and engineering.
+${caseStudies.map(({ title, path, description }) => `- [${title}](${path}): ${description}`).join('\n')}
 
 ## Articles
 
@@ -162,13 +166,14 @@ ${articles.join('\n')}
 }
 
 try {
-  const [router, shellModule, homeModule, blogListModule, blogDetailModule, knowMeModule] = await Promise.all([
+  const [router, shellModule, homeModule, blogListModule, blogDetailModule, knowMeModule, caseStudyModule] = await Promise.all([
     vite.ssrLoadModule('react-router-dom'),
     vite.ssrLoadModule('/src/AppShell.jsx'),
     vite.ssrLoadModule('/src/App.jsx'),
     vite.ssrLoadModule('/src/pages/BlogList.jsx'),
     vite.ssrLoadModule('/src/pages/BlogDetail.jsx'),
     vite.ssrLoadModule('/src/pages/KnowMe.jsx'),
+    vite.ssrLoadModule('/src/pages/CaseStudy.jsx'),
   ])
   const [preloaderModule, socialModule, mobileNavModule] = await Promise.all([
     vite.ssrLoadModule('/src/components/Preloader.jsx'),
@@ -182,6 +187,7 @@ try {
     BlogList: blogListModule.default,
     BlogDetail: blogDetailModule.default,
     KnowMe: knowMeModule.default,
+    CaseStudy: caseStudyModule.default,
   }
   const shellMarkup = (path) => renderToString(
     React.createElement(
@@ -197,7 +203,7 @@ try {
   )
 
   const baseHtml = inlineBuildStylesheet(readFileSync(join(dist, 'index.html'), 'utf8'))
-  const paths = ['/', '/blog', '/know-me', ...blogs.map((blog) => `/blog/${blog.id}`)]
+  const paths = ['/', '/blog', '/know-me', ...caseStudies.map(({ path }) => path), ...blogs.map((blog) => `/blog/${blog.id}`)]
 
   for (const path of paths) {
     const markup = shellMarkup(path)

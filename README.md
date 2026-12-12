@@ -90,6 +90,12 @@ src/
 
 ## Customisation
 
+### Case studies
+
+Add a project to the `caseStudies` array in `src/data/caseStudy.js` with a unique `/case-studies/<slug>` path. Use BlueRose as a starting point for the hero, project facts, and ordered sections. A section can contain paragraphs, expandable steps, a grid of decisions, or reference links. Each section's unique `id` becomes its jump link.
+
+To feature the project on the homepage, give its project card in `src/components/Work.jsx` a `caseStudy` value that matches the path. The registry supplies routes, prerendered pages, and sitemap entries.
+
 - **Colors** — CSS variables in `src/index.css`
 - **All content** — arrays / objects at the top of each component file
 - **Contact form** — wire up to EmailJS or Formspree in `Contact.jsx`

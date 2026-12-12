@@ -279,6 +279,44 @@ img { display: block; max-width: 100%; }
 }
 
 /* ── Blog article content styles ────────────────────── */
+.work-case-study-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -9px;
+  color: #aaa;
+  font: 400 18px 'Bebas Neue', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.work-case-study-tooltip {
+  position: absolute;
+  top: calc(100% - 3px);
+  right: 0;
+  padding: 8px 10px;
+  border: 1px solid #ffffff24;
+  background: var(--ink);
+  color: var(--cream);
+  font: 700 .625rem 'Syne', sans-serif;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.work-project-card:hover .work-case-study-tooltip,
+.work-case-study-link:focus-visible .work-case-study-tooltip { visibility: visible; }
+.work-case-study-link:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.work-case-study-unavailable {
+  position: relative;
+  color: #aaa;
+  font: 400 18px 'Bebas Neue', sans-serif;
+}
+
 .blog-share {
   margin-top: 40px;
   padding-top: 24px;

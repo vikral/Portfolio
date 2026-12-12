@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { blogs } from './src/data/blogs.js'
+import { caseStudies } from './src/data/caseStudy.js'
 
 const SITE_URL = 'https://vikral.netlify.app'
 const virtualBlogIndexId = 'virtual:blog-index'
@@ -25,7 +26,7 @@ function blogIndexPlugin() {
 }
 
 function buildSitemapXml() {
-  const staticRoutes = ['/', '/blog', '/know-me']
+  const staticRoutes = ['/', '/blog', '/know-me', ...caseStudies.map(({ path }) => path)]
   const blogRoutes = blogs.map((blog) => `/blog/${blog.id}`)
 
   const urls = [...staticRoutes, ...blogRoutes]

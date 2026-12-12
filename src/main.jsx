@@ -2,7 +2,9 @@ import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
+import './pages/CaseStudy.css'
 import AppShell from './AppShell.jsx'
+import { caseStudies } from './data/caseStudy.js'
 
 const rootElement = document.getElementById('root')
 const app = (
@@ -21,6 +23,7 @@ function getRouteModule(path) {
   if (path === '/') return () => import('./App.jsx')
   if (path === '/blog') return () => import('./pages/BlogList.jsx')
   if (path === '/know-me') return () => import('./pages/KnowMe.jsx')
+  if (caseStudies.some((study) => study.path === path)) return () => import('./pages/CaseStudy.jsx')
   if (/^\/blog\/[^/]+$/.test(path)) return () => import('./pages/BlogDetail.jsx')
   return null
 }
