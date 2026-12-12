@@ -277,6 +277,62 @@ img { display: block; max-width: 100%; }
 }
 
 /* ── Blog article content styles ────────────────────── */
+.blog-share {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--light);
+}
+
+.blog-share h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 700 14px 'Syne', sans-serif;
+}
+
+.blog-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog-share-actions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--light);
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 13px 'Syne', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.blog-share-actions > :is(:hover, :focus-visible) {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.blog-share p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.blog-share p:not(:empty) {
+  margin-top: 12px;
+}
+
+.blog-share input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--light);
+}
+
 .blog-content {
   font-family: 'DM Sans', sans-serif;
   font-size: 16px;

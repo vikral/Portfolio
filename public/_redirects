@@ -1,2 +1,4 @@
+/.well-known/ard.json    /ard.json    200
+
 # SPA fallback for client-side routes (Netlify)
 /*    /index.html   200
